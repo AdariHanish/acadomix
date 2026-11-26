@@ -134,13 +134,13 @@ export default function Services() {
                 {s.originalPrice && (
                   <span className="text-xs sm:text-sm text-red-500/60 line-through decoration-red-500/60 font-semibold">{s.originalPrice}</span>
                 )}
-                <span className="text-[10px] sm:text-xs text-white/25">{s.tag}</span>
+                <span className="text-[10px] sm:text-xs text-white/50">{s.tag}</span>
               </div>
-              <p className="text-[11px] sm:text-xs text-white/35 leading-relaxed mb-3 sm:mb-4 relative z-10">{s.desc}</p>
+              <p className="text-[11px] sm:text-xs text-white/65 leading-relaxed mb-3 sm:mb-4 relative z-10">{s.desc}</p>
 
               <ul className="space-y-1.5 mb-4 relative z-10">
                 {s.features.map((f, j) => (
-                  <li key={j} className="flex items-center gap-2 text-[10px] sm:text-xs text-white/40">
+                  <li key={j} className="flex items-center gap-2 text-[10px] sm:text-xs text-white/70">
                     <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${s.accent === 'gold' ? 'bg-gold/60' : 'bg-crimson/60'}`} />
                     {f}
                   </li>

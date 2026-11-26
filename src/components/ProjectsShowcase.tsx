@@ -223,17 +223,17 @@ export default function ProjectsShowcase() {
                   {/* Badges */}
                   <div className="flex flex-wrap gap-1.5 p-4 sm:p-5 pb-0">
                     {project.is_popular && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-crimson/15 text-crimson text-[10px] sm:text-xs font-semibold">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-crimson/15 text-crimson border border-crimson/30 shadow-sm shadow-crimson/20 text-[10px] sm:text-xs font-semibold">
                         <Star className="w-3 h-3 fill-crimson" /> Popular
                       </span>
                     )}
                     {project.is_trending && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gold/15 text-gold text-[10px] sm:text-xs font-semibold">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30 shadow-sm shadow-gold/20 text-[10px] sm:text-xs font-semibold">
                         <TrendingUp className="w-3 h-3" /> Trending
                       </span>
                     )}
                     {(!project.is_popular && !project.is_trending) && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/10 text-white/60 text-[10px] sm:text-xs font-semibold">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 text-white/70 border border-white/10 text-[10px] sm:text-xs font-semibold">
                         <Star className="w-3 h-3" /> Normal
                       </span>
                     )}
@@ -241,7 +241,7 @@ export default function ProjectsShowcase() {
                       const discountPercentage = Math.round(((project.market_price - project.our_price) / project.market_price) * 100);
                       if (discountPercentage > 0 && !isNaN(discountPercentage)) {
                         return (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-500/15 text-green-400 text-[10px] sm:text-xs font-semibold">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-green-500/15 text-green-400 border border-green-500/30 text-[10px] sm:text-xs font-semibold">
                             {discountPercentage}% OFF
                           </span>
                         );
@@ -251,20 +251,20 @@ export default function ProjectsShowcase() {
                   </div>
 
                   <div className="p-4 sm:p-5">
-                    <p className="text-[10px] sm:text-xs text-white/20 uppercase tracking-wider mb-1">
+                    <p className="text-[10px] sm:text-xs text-gold/70 font-semibold uppercase tracking-wider mb-1">
                       {project.category} · {project.year_type}
                     </p>
                     <h3 className="text-card-title text-white mb-2 group-hover:text-gold transition-all duration-300">
                       {project.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-white/30 leading-relaxed mb-4 line-clamp-2">
+                    <p className="text-xs sm:text-sm text-white/60 leading-relaxed mb-4 line-clamp-2">
                       {project.description}
                     </p>
 
                     {/* Features */}
                     <div className="flex flex-wrap gap-1.5 mb-4">
                       {project.features.split(',').slice(0, 3).map((f, j) => (
-                        <span key={j} className="text-[10px] sm:text-xs px-2 py-1 rounded-lg glass text-white/30">
+                        <span key={j} className="text-[10px] sm:text-xs px-2.5 py-1 rounded-lg glass text-white/75 font-medium">
                           {f.trim()}
                         </span>
                       ))}

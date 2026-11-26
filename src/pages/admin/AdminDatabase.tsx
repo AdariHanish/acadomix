@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { Database, Table as TableIcon, Code, Play, AlertTriangle, Plus, Trash2, Pencil, X, HardDrive, Server, Layers, BarChart3, RefreshCw, ChevronLeft, ChevronRight, Save } from 'lucide-react';
 import { DatabaseDB } from '../../utils/storage';
+import useLockBodyScroll from '../../hooks/useLockBodyScroll';
 
 interface Stats {
   totalTables: number;
@@ -40,14 +42,23 @@ export default function AdminDatabase() {
 
   useEffect(() => { loadTables(); loadStats(); }, []);
 
+  const hasOpenModal = !!(showAddModal || editRow || showConnectionsModal || showTablesModal || viewRow);
+  useLockBodyScroll(hasOpenModal);
+
   useEffect(() => {
-    if (showAddModal || editRow || showConnectionsModal || showTablesModal || viewRow) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => { document.body.style.overflow = 'unset'; };
-  }, [showAddModal, editRow, showConnectionsModal, showTablesModal, viewRow]);
+    if (!hasOpenModal) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowAddModal(false);
+        setEditRow(null);
+        setShowConnectionsModal(false);
+        setShowTablesModal(false);
+        setViewRow(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [hasOpenModal]);
 
   const loadStats = async () => { try { setStats(await DatabaseDB.getStats()); } catch (e) { console.error(e); } };
 
@@ -434,168 +445,179 @@ export default function AdminDatabase() {
         </div>
       </div>
 
-      {/* Add Row Modal */}
-      {showAddModal && activeTable && (
-        <div className="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-4" onClick={() => setShowAddModal(false)}>
-          <div className="glass-card rounded-2xl w-full max-w-lg max-h-[85vh] overflow-hidden flex flex-col" onClick={e => e.stopPropagation()}>
-            <div className="flex items-center justify-between p-5 border-b border-white/10">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2"><Plus className="w-4 h-4 text-green-400" /> Add Row to <span className="text-gold">{activeTable}</span></h3>
-              <button onClick={() => setShowAddModal(false)} className="p-1.5 text-white/30 hover:text-white rounded-lg hover:bg-white/10"><X className="w-4 h-4" /></button>
+      {/* Modals Portaled to document.body for isolation from parent transforms */}
+      {typeof document !== 'undefined' && createPortal(
+        <>
+          {/* Add Row Modal */}
+          {showAddModal && activeTable && (
+            <div className="fixed inset-0 z-[150] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onClick={() => setShowAddModal(false)}>
+              <div className="glass-card rounded-2xl w-full max-w-lg max-h-[85vh] overflow-hidden flex flex-col my-auto border border-white/10" onClick={e => e.stopPropagation()}>
+                <div className="flex items-center justify-between p-5 border-b border-white/10 flex-shrink-0">
+                  <h3 className="text-sm font-bold text-white flex items-center gap-2"><Plus className="w-4 h-4 text-green-400" /> Add Row to <span className="text-gold">{activeTable}</span></h3>
+                  <button onClick={() => setShowAddModal(false)} className="p-1.5 text-white/30 hover:text-white rounded-lg hover:bg-white/10"><X className="w-4 h-4" /></button>
+                </div>
+                <div className="flex-1 overflow-y-auto custom-scrollbar">
+                  {renderFieldEditor(newRowData, setNewRowData)}
+                </div>
+                <div className="p-5 border-t border-white/10 flex justify-end gap-3 flex-shrink-0">
+                  <button onClick={() => setShowAddModal(false)} className="px-5 py-2.5 text-sm text-white/40 bg-white/5 hover:bg-white/10 rounded-xl font-bold transition-all">Cancel</button>
+                  <button onClick={handleAddRow} disabled={addLoading}
+                    className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-green-600 to-green-500 text-white text-sm font-bold rounded-xl disabled:opacity-50 transition-all">
+                    {addLoading ? <span className="animate-spin w-4 h-4 border-2 border-white/20 border-t-white rounded-full" /> : <Plus className="w-4 h-4" />} Insert Row
+                  </button>
+                </div>
+              </div>
             </div>
-            {renderFieldEditor(newRowData, setNewRowData)}
-            <div className="p-5 border-t border-white/10 flex justify-end gap-3">
-              <button onClick={() => setShowAddModal(false)} className="px-5 py-2.5 text-sm text-white/40 bg-white/5 hover:bg-white/10 rounded-xl font-bold transition-all">Cancel</button>
-              <button onClick={handleAddRow} disabled={addLoading}
-                className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-green-600 to-green-500 text-white text-sm font-bold rounded-xl disabled:opacity-50 transition-all">
-                {addLoading ? <span className="animate-spin w-4 h-4 border-2 border-white/20 border-t-white rounded-full" /> : <Plus className="w-4 h-4" />} Insert Row
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+          )}
 
-      {/* Edit Row Modal */}
-      {editRow && activeTable && (
-        <div className="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-4" onClick={() => setEditRow(null)}>
-          <div className="glass-card rounded-2xl w-full max-w-lg max-h-[85vh] overflow-hidden flex flex-col" onClick={e => e.stopPropagation()}>
-            <div className="flex items-center justify-between p-5 border-b border-white/10">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2"><Pencil className="w-4 h-4 text-blue-400" /> Edit Row #{editRow.id} in <span className="text-gold">{activeTable}</span></h3>
-              <button onClick={() => setEditRow(null)} className="p-1.5 text-white/30 hover:text-white rounded-lg hover:bg-white/10"><X className="w-4 h-4" /></button>
+          {/* Edit Row Modal */}
+          {editRow && activeTable && (
+            <div className="fixed inset-0 z-[150] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onClick={() => setEditRow(null)}>
+              <div className="glass-card rounded-2xl w-full max-w-lg max-h-[85vh] overflow-hidden flex flex-col my-auto border border-white/10" onClick={e => e.stopPropagation()}>
+                <div className="flex items-center justify-between p-5 border-b border-white/10 flex-shrink-0">
+                  <h3 className="text-sm font-bold text-white flex items-center gap-2"><Pencil className="w-4 h-4 text-blue-400" /> Edit Row #{editRow.id} in <span className="text-gold">{activeTable}</span></h3>
+                  <button onClick={() => setEditRow(null)} className="p-1.5 text-white/30 hover:text-white rounded-lg hover:bg-white/10"><X className="w-4 h-4" /></button>
+                </div>
+                <div className="flex-1 overflow-y-auto custom-scrollbar">
+                  {renderFieldEditor(editData, setEditData)}
+                </div>
+                <div className="p-5 border-t border-white/10 flex justify-end gap-3 flex-shrink-0">
+                  <button onClick={() => setEditRow(null)} className="px-5 py-2.5 text-sm text-white/40 bg-white/5 hover:bg-white/10 rounded-xl font-bold transition-all">Cancel</button>
+                  <button onClick={handleEditRow} disabled={editLoading}
+                    className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-blue-600 to-blue-500 text-white text-sm font-bold rounded-xl disabled:opacity-50 transition-all">
+                    {editLoading ? <span className="animate-spin w-4 h-4 border-2 border-white/20 border-t-white rounded-full" /> : <Save className="w-4 h-4" />} Save Changes
+                  </button>
+                </div>
+              </div>
             </div>
-            {renderFieldEditor(editData, setEditData)}
-            <div className="p-5 border-t border-white/10 flex justify-end gap-3">
-              <button onClick={() => setEditRow(null)} className="px-5 py-2.5 text-sm text-white/40 bg-white/5 hover:bg-white/10 rounded-xl font-bold transition-all">Cancel</button>
-              <button onClick={handleEditRow} disabled={editLoading}
-                className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-blue-600 to-blue-500 text-white text-sm font-bold rounded-xl disabled:opacity-50 transition-all">
-                {editLoading ? <span className="animate-spin w-4 h-4 border-2 border-white/20 border-t-white rounded-full" /> : <Save className="w-4 h-4" />} Save Changes
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-      {/* Connections Modal */}
-      {showConnectionsModal && stats && (
-        <div className="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-4" onClick={() => setShowConnectionsModal(false)}>
-          <div className="glass-card rounded-2xl w-full max-w-4xl max-h-[85vh] overflow-hidden flex flex-col" onClick={e => e.stopPropagation()}>
-            <div className="flex items-center justify-between p-5 border-b border-white/10">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Server className="w-4 h-4 text-gold" /> Active Database Connections
-              </h3>
-              <button onClick={() => setShowConnectionsModal(false)} className="p-1.5 text-white/30 hover:text-white rounded-lg hover:bg-white/10 transition-all">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="flex-1 overflow-x-auto overflow-y-auto p-5">
-              <table className="w-full text-left text-xs whitespace-nowrap">
-                <thead className="bg-black/90 backdrop-blur-md text-[10px] uppercase tracking-wider text-white/40 sticky top-0 z-20">
-                  <tr>
-                    <th className="p-3 font-medium border-b border-white/10">ID</th>
-                    <th className="p-3 font-medium border-b border-white/10">User</th>
-                    <th className="p-3 font-medium border-b border-white/10">Host</th>
-                    <th className="p-3 font-medium border-b border-white/10">DB</th>
-                    <th className="p-3 font-medium border-b border-white/10">Command</th>
-                    <th className="p-3 font-medium border-b border-white/10">Time (s)</th>
-                    <th className="p-3 font-medium border-b border-white/10">State</th>
-                    <th className="p-3 font-medium border-b border-white/10">Info</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-white/5">
-                  {stats.connectionDetails?.map((conn: any, i: number) => (
-                    <tr key={i} className="hover:bg-white/[0.03]">
-                      <td className="p-3 text-white/75">{conn.ID}</td>
-                      <td className="p-3 text-white/75">{conn.USER}</td>
-                      <td className="p-3 text-white/75">{conn.HOST}</td>
-                      <td className="p-3 text-white/75">{conn.DB || '-'}</td>
-                      <td className="p-3 text-white/75">{conn.COMMAND}</td>
-                      <td className="p-3 text-white/75">{conn.TIME}</td>
-                      <td className="p-3 text-white/75">{conn.STATE || '-'}</td>
-                      <td className="p-3 text-white/50 font-mono truncate max-w-xs" title={conn.INFO}>{conn.INFO ? truncate(conn.INFO, 50) : '-'}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {!stats.connectionDetails?.length && (
-                <div className="py-10 text-center text-white/30 text-sm">No connection details available.</div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+          )}
 
-      {/* Tables Overview Modal */}
-      {showTablesModal && stats && (
-        <div className="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-4" onClick={() => setShowTablesModal(false)}>
-          <div className="glass-card rounded-2xl w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col" onClick={e => e.stopPropagation()}>
-            <div className="flex items-center justify-between p-5 border-b border-white/10">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Layers className="w-4 h-4 text-blue-400" /> Database Tables Overview
-              </h3>
-              <button onClick={() => setShowTablesModal(false)} className="p-1.5 text-white/30 hover:text-white rounded-lg hover:bg-white/10 transition-all">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="flex-1 overflow-x-auto overflow-y-auto p-5">
-              <table className="w-full text-left text-sm whitespace-nowrap">
-                <thead className="bg-black/90 backdrop-blur-md text-[10px] uppercase tracking-wider text-white/40 sticky top-0 z-20">
-                  <tr>
-                    <th className="p-3 font-medium border-b border-white/10">Table Name</th>
-                    <th className="p-3 font-medium border-b border-white/10 text-right">Row Count</th>
-                    <th className="p-3 font-medium border-b border-white/10 text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-white/5">
-                  {stats.tableStats?.map((ts: any, i: number) => (
-                    <tr key={i} className="hover:bg-white/[0.03]">
-                      <td className="p-3 text-white font-mono">{ts.table}</td>
-                      <td className="p-3 text-white/75 text-right font-mono">{ts.rows.toLocaleString()} rows</td>
-                      <td className="p-3 text-right">
-                        <button onClick={() => { selectTable(ts.table); setShowTablesModal(false); }} className="px-3 py-1.5 bg-blue-500/10 text-blue-400 hover:bg-blue-500 hover:text-white rounded-lg text-xs font-bold transition-all">
-                          View Data
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {!stats.tableStats?.length && (
-                <div className="py-10 text-center text-white/30 text-sm">No tables found.</div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* View Row Full Details Modal */}
-      {viewRow && activeTable && (
-        <div className="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-4 backdrop-blur-sm" onClick={() => setViewRow(null)}>
-          <div className="glass-card rounded-2xl w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col" onClick={e => e.stopPropagation()}>
-            <div className="flex items-center justify-between p-5 border-b border-white/10">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Database className="w-4 h-4 text-gold" /> Row Details — {activeTable}
-              </h3>
-              <button onClick={() => setViewRow(null)} className="p-1.5 text-white/30 hover:text-white rounded-lg hover:bg-white/10 transition-all">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="flex-1 overflow-x-hidden overflow-y-auto p-5 space-y-4">
-              {Object.entries(viewRow).map(([key, val]: [string, any]) => (
-                <div key={key} className="bg-white/5 rounded-xl p-4 border border-white/5">
-                  <p className="text-[10px] uppercase tracking-widest text-white/40 font-bold mb-2">{key}</p>
-                  {val === null ? (
-                    <p className="text-white/20 italic text-sm">NULL</p>
-                  ) : (
-                    <p className="text-white/90 text-sm leading-relaxed whitespace-pre-wrap break-words">{String(val)}</p>
+          {/* Connections Modal */}
+          {showConnectionsModal && stats && (
+            <div className="fixed inset-0 z-[150] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onClick={() => setShowConnectionsModal(false)}>
+              <div className="glass-card rounded-2xl w-full max-w-4xl max-h-[85vh] overflow-hidden flex flex-col my-auto border border-white/10" onClick={e => e.stopPropagation()}>
+                <div className="flex items-center justify-between p-5 border-b border-white/10 flex-shrink-0">
+                  <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                    <Server className="w-4 h-4 text-gold" /> Active Database Connections
+                  </h3>
+                  <button onClick={() => setShowConnectionsModal(false)} className="p-1.5 text-white/30 hover:text-white rounded-lg hover:bg-white/10 transition-all">
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+                <div className="flex-1 overflow-x-auto overflow-y-auto p-5 custom-scrollbar">
+                  <table className="w-full text-left text-xs whitespace-nowrap">
+                    <thead className="bg-black/90 backdrop-blur-md text-[10px] uppercase tracking-wider text-white/40 sticky top-0 z-20">
+                      <tr>
+                        <th className="p-3 font-medium border-b border-white/10">ID</th>
+                        <th className="p-3 font-medium border-b border-white/10">User</th>
+                        <th className="p-3 font-medium border-b border-white/10">Host</th>
+                        <th className="p-3 font-medium border-b border-white/10">DB</th>
+                        <th className="p-3 font-medium border-b border-white/10">Command</th>
+                        <th className="p-3 font-medium border-b border-white/10">Time (s)</th>
+                        <th className="p-3 font-medium border-b border-white/10">State</th>
+                        <th className="p-3 font-medium border-b border-white/10">Info</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/5">
+                      {stats.connectionDetails?.map((conn: any, i: number) => (
+                        <tr key={i} className="hover:bg-white/[0.03]">
+                          <td className="p-3 text-white/75">{conn.ID}</td>
+                          <td className="p-3 text-white/75">{conn.USER}</td>
+                          <td className="p-3 text-white/75">{conn.HOST}</td>
+                          <td className="p-3 text-white/75">{conn.DB || '-'}</td>
+                          <td className="p-3 text-white/75">{conn.COMMAND}</td>
+                          <td className="p-3 text-white/75">{conn.TIME}</td>
+                          <td className="p-3 text-white/75">{conn.STATE || '-'}</td>
+                          <td className="p-3 text-white/50 font-mono truncate max-w-xs" title={conn.INFO}>{conn.INFO ? truncate(conn.INFO, 50) : '-'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {!stats.connectionDetails?.length && (
+                    <div className="py-10 text-center text-white/30 text-sm">No connection details available.</div>
                   )}
                 </div>
-              ))}
+              </div>
             </div>
-            <div className="p-5 border-t border-white/10 flex justify-end">
-              <button onClick={() => setViewRow(null)} className="px-5 py-2.5 text-sm text-white/70 bg-white/10 hover:bg-white/20 rounded-xl font-bold transition-all">
-                Close
-              </button>
+          )}
+
+          {/* Tables Overview Modal */}
+          {showTablesModal && stats && (
+            <div className="fixed inset-0 z-[150] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onClick={() => setShowTablesModal(false)}>
+              <div className="glass-card rounded-2xl w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col my-auto border border-white/10" onClick={e => e.stopPropagation()}>
+                <div className="flex items-center justify-between p-5 border-b border-white/10 flex-shrink-0">
+                  <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                    <Layers className="w-4 h-4 text-blue-400" /> Database Tables Overview
+                  </h3>
+                  <button onClick={() => setShowTablesModal(false)} className="p-1.5 text-white/30 hover:text-white rounded-lg hover:bg-white/10 transition-all">
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+                <div className="flex-1 overflow-x-auto overflow-y-auto p-5 custom-scrollbar">
+                  <table className="w-full text-left text-sm whitespace-nowrap">
+                    <thead className="bg-black/90 backdrop-blur-md text-[10px] uppercase tracking-wider text-white/40 sticky top-0 z-20">
+                      <tr>
+                        <th className="p-3 font-medium border-b border-white/10">Table Name</th>
+                        <th className="p-3 font-medium border-b border-white/10 text-right">Row Count</th>
+                        <th className="p-3 font-medium border-b border-white/10 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/5">
+                      {stats.tableStats?.map((ts: any, i: number) => (
+                        <tr key={i} className="hover:bg-white/[0.03]">
+                          <td className="p-3 text-white font-mono">{ts.table}</td>
+                          <td className="p-3 text-white/75 text-right font-mono">{ts.rows.toLocaleString()} rows</td>
+                          <td className="p-3 text-right">
+                            <button onClick={() => { selectTable(ts.table); setShowTablesModal(false); }} className="px-3 py-1.5 bg-blue-500/10 text-blue-400 hover:bg-blue-500 hover:text-white rounded-lg text-xs font-bold transition-all">
+                              View Data
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {!stats.tableStats?.length && (
+                    <div className="py-10 text-center text-white/30 text-sm">No tables found.</div>
+                  )}
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+          )}
+
+          {/* View Row Full Details Modal */}
+          {viewRow && activeTable && (
+            <div className="fixed inset-0 z-[150] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onClick={() => setViewRow(null)}>
+              <div className="glass-card rounded-2xl w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col my-auto border border-white/10" onClick={e => e.stopPropagation()}>
+                <div className="flex items-center justify-between p-5 border-b border-white/10 flex-shrink-0">
+                  <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                    <Database className="w-4 h-4 text-gold" /> Row Details — {activeTable}
+                  </h3>
+                  <button onClick={() => setViewRow(null)} className="p-1.5 text-white/30 hover:text-white rounded-lg hover:bg-white/10 transition-all">
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+                <div className="flex-1 overflow-x-hidden overflow-y-auto p-5 space-y-4 custom-scrollbar">
+                  {Object.entries(viewRow).map(([key, val]: [string, any]) => (
+                    <div key={key} className="bg-white/5 rounded-xl p-4 border border-white/5">
+                      <p className="text-[10px] uppercase tracking-widest text-white/40 font-bold mb-2">{key}</p>
+                      {val === null ? (
+                        <p className="text-white/20 italic text-sm">NULL</p>
+                      ) : (
+                        <p className="text-white/90 text-sm leading-relaxed whitespace-pre-wrap break-words">{String(val)}</p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+                <div className="p-5 border-t border-white/10 flex justify-end flex-shrink-0">
+                  <button onClick={() => setViewRow(null)} className="px-5 py-2.5 text-sm text-white/70 bg-white/10 hover:bg-white/20 rounded-xl font-bold transition-all">
+                    Close
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+        </>,
+        document.body
       )}
     </div>
   );

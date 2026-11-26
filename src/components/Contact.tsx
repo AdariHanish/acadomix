@@ -163,8 +163,6 @@ export default function Contact() {
                 Claim Now <ArrowRight className="w-3 h-3" />
               </span>
             </button>
-
-            <StudentDiscountModal isOpen={showDiscount} onClose={() => setShowDiscount(false)} />
           </motion.div>
         </div>
 
@@ -194,6 +192,8 @@ export default function Contact() {
           </div>
         </motion.div>
       </div>
+
+      <StudentDiscountModal isOpen={showDiscount} onClose={() => setShowDiscount(false)} />
     </section>
   );
 }

@@ -1,10 +1,12 @@
 import { useEffect, useState, useMemo } from 'react';
-import { motion } from 'framer-motion';
+import { createPortal } from 'react-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Check, X, Trash2, Eye, Clock, CheckCircle, AlertCircle, Phone, Mail, Download, Search } from 'lucide-react';
 import { PaymentsDB } from '../../utils/storage';
 import { Payment } from '../../types';
 import { ClickableImage } from '../../components/ImageLightbox';
 import { SpinnerOverlay } from '../../components/Spinner';
+import useLockBodyScroll from '../../hooks/useLockBodyScroll';
 
 export default function AdminPayments() {
   const [payments, setPayments] = useState<Payment[]>([]);
@@ -12,6 +14,17 @@ export default function AdminPayments() {
   const [filter, setFilter] = useState<'all' | 'pending' | 'verified' | 'rejected'>('all');
   const [selected, setSelected] = useState<Payment | null>(null);
   const [search, setSearch] = useState('');
+
+  useLockBodyScroll(selected !== null);
+
+  useEffect(() => {
+    if (!selected) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelected(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selected]);
 
   useEffect(() => { load(); }, []);
   const load = () => { setLoading(true); PaymentsDB.getAll().then(data => { setPayments(data); setLoading(false); }); };
@@ -100,34 +113,51 @@ export default function AdminPayments() {
         </div>
       )}
 
-      {selected && (
-        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4" onClick={() => setSelected(null)}>
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
-            className="glass-card rounded-2xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
-            onClick={e => e.stopPropagation()}>
-            <div className="flex items-center justify-between mb-5">
-              <p className="text-[16px] font-bold text-white">Payment Details</p>
-              <button onClick={() => setSelected(null)} className="p-1.5 hover:bg-white/[0.05] rounded-lg"><X className="w-4 h-4 text-white/30" /></button>
-            </div>
-            <div className="rounded-xl overflow-hidden bg-white/[0.02] mb-5">
-              <ClickableImage src={selected.screenshot_data} alt="Payment Screenshot" className="w-full max-h-[350px] object-contain" />
-            </div>
-            <div className="grid grid-cols-2 gap-4 mb-5 text-[13px]">
-              <div><p className="text-[11px] text-white/20 uppercase mb-0.5">Name</p><p className="text-white/70">{selected.student_name}</p></div>
-              <div><p className="text-[11px] text-white/20 uppercase mb-0.5">Amount</p><p className="text-xl font-bold text-white">₹{selected.amount.toLocaleString()}</p></div>
-              <div><p className="text-[11px] text-white/20 uppercase mb-0.5">Phone</p><p className="text-white/70">{selected.phone}</p></div>
-              <div><p className="text-[11px] text-white/20 uppercase mb-0.5">Email</p><p className="text-white/70">{selected.email}</p></div>
-              <div className="col-span-2"><p className="text-[11px] text-white/20 uppercase mb-0.5">Project</p><p className="text-white/70">{selected.project_name}</p></div>
-            </div>
-            <div className="flex gap-2">
-              <a href={selected.screenshot_data} download={`payment-${selected.id}.jpg`} className="flex-1 py-2.5 bg-white/[0.05] text-white/60 text-[13px] font-medium rounded-xl text-center hover:bg-white/[0.1] transition-all flex items-center justify-center gap-1.5"><Download className="w-4 h-4" /> Download</a>
-              {selected.status === 'pending' && <>
-                <button onClick={() => verify(selected.id)} className="flex-1 py-2.5 bg-green-500 text-white text-[13px] font-medium rounded-xl hover:bg-green-600 transition-colors flex items-center justify-center gap-1.5"><Check className="w-4 h-4" /> Verify</button>
-                <button onClick={() => reject(selected.id)} className="flex-1 py-2.5 bg-red-500 text-white text-[13px] font-medium rounded-xl hover:bg-red-600 transition-colors flex items-center justify-center gap-1.5"><X className="w-4 h-4" /> Reject</button>
-              </>}
-            </div>
-          </motion.div>
-        </div>
+      {typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {selected && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center z-[150] p-3 sm:p-4 overflow-y-auto"
+              onClick={() => setSelected(null)}
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.94, y: 16 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.94, y: 16 }}
+                transition={{ type: 'spring', damping: 25, stiffness: 350 }}
+                className="glass-card rounded-2xl p-5 sm:p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar my-auto border border-white/10"
+                onClick={e => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-between mb-5">
+                  <p className="text-[16px] font-bold text-white">Payment Details</p>
+                  <button onClick={() => setSelected(null)} className="p-1.5 hover:bg-white/[0.08] rounded-lg transition-colors"><X className="w-4 h-4 text-white/50 hover:text-white" /></button>
+                </div>
+                <div className="rounded-xl overflow-hidden bg-white/[0.02] mb-5 border border-white/5">
+                  <ClickableImage src={selected.screenshot_data} alt="Payment Screenshot" className="w-full max-h-[350px] object-contain" />
+                </div>
+                <div className="grid grid-cols-2 gap-4 mb-5 text-[13px]">
+                  <div><p className="text-[11px] text-white/30 uppercase mb-0.5">Name</p><p className="text-white/80 font-medium">{selected.student_name}</p></div>
+                  <div><p className="text-[11px] text-white/30 uppercase mb-0.5">Amount</p><p className="text-xl font-bold text-gold">₹{selected.amount.toLocaleString()}</p></div>
+                  <div><p className="text-[11px] text-white/30 uppercase mb-0.5">Phone</p><p className="text-white/80">{selected.phone}</p></div>
+                  <div><p className="text-[11px] text-white/30 uppercase mb-0.5">Email</p><p className="text-white/80">{selected.email}</p></div>
+                  <div className="col-span-2"><p className="text-[11px] text-white/30 uppercase mb-0.5">Project</p><p className="text-white/80">{selected.project_name}</p></div>
+                </div>
+                <div className="flex gap-2">
+                  <a href={selected.screenshot_data} download={`payment-${selected.id}.jpg`} className="flex-1 py-2.5 bg-white/[0.05] text-white/70 text-[13px] font-medium rounded-xl text-center hover:bg-white/[0.1] transition-all flex items-center justify-center gap-1.5"><Download className="w-4 h-4" /> Download</a>
+                  {selected.status === 'pending' && <>
+                    <button onClick={() => verify(selected.id)} className="flex-1 py-2.5 bg-green-500 hover:bg-green-600 text-white text-[13px] font-medium rounded-xl transition-colors flex items-center justify-center gap-1.5"><Check className="w-4 h-4" /> Verify</button>
+                    <button onClick={() => reject(selected.id)} className="flex-1 py-2.5 bg-red-500 hover:bg-red-600 text-white text-[13px] font-medium rounded-xl transition-colors flex items-center justify-center gap-1.5"><X className="w-4 h-4" /> Reject</button>
+                  </>}
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
       )}
     </div>
   );

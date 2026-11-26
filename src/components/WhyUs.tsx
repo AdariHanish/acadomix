@@ -33,7 +33,7 @@ export default function WhyUs() {
               </div>
               <div>
                 <h3 className="text-sm sm:text-base font-semibold text-white mb-1">{item.title}</h3>
-                <p className="text-[11px] sm:text-sm text-white/35 leading-relaxed">{item.desc}</p>
+                <p className="text-[11px] sm:text-sm text-white/65 leading-relaxed">{item.desc}</p>
               </div>
             </motion.div>
           ))}

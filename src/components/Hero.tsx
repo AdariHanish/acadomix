@@ -185,7 +185,7 @@ export default function Hero() {
                 <>
                   <div className={`${stat.color} mb-2 flex justify-center`}>{stat.icon}</div>
                   <div className="text-lg sm:text-2xl lg:text-3xl font-bold text-gradient mb-1">{stat.value}</div>
-                  <div className="text-[9px] sm:text-xs text-white/30 uppercase tracking-wider">{stat.label}</div>
+                  <div className="text-[9px] sm:text-xs text-white/60 uppercase tracking-wider font-medium">{stat.label}</div>
                 </>
               );
 
@@ -213,17 +213,17 @@ export default function Hero() {
               <div className="flex flex-wrap justify-around items-center gap-4">
                 <div className="flex-1 min-w-[100px]">
                   <p className="text-xl sm:text-2xl font-bold text-gradient">{teamStats.teams}</p>
-                  <p className="text-[10px] sm:text-xs text-white/30 uppercase tracking-wider mt-1">Teams</p>
+                  <p className="text-[10px] sm:text-xs text-white/60 uppercase tracking-wider font-medium mt-1">Teams</p>
                 </div>
                 <div className="w-px h-8 bg-white/10 hidden sm:block" />
                 <div className="flex-1 min-w-[100px]">
                   <p className="text-xl sm:text-2xl font-bold text-gradient">{teamStats.members}</p>
-                  <p className="text-[10px] sm:text-xs text-white/30 uppercase tracking-wider mt-1">Team Members</p>
+                  <p className="text-[10px] sm:text-xs text-white/60 uppercase tracking-wider font-medium mt-1">Team Members</p>
                 </div>
                 <div className="w-px h-8 bg-white/10 hidden sm:block" />
                 <div className="flex-1 min-w-[100px]">
                   <p className="text-xl sm:text-2xl font-bold text-gradient">{teamStats.individuals}</p>
-                  <p className="text-[10px] sm:text-xs text-white/30 uppercase tracking-wider mt-1">Individuals</p>
+                  <p className="text-[10px] sm:text-xs text-white/60 uppercase tracking-wider font-medium mt-1">Individuals</p>
                 </div>
               </div>
             </Link>

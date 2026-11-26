@@ -1,5 +1,8 @@
+import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ZoomIn } from 'lucide-react';
+import useLockBodyScroll from '../hooks/useLockBodyScroll';
 
 interface Props {
   src: string | null;
@@ -7,40 +10,65 @@ interface Props {
   onClose: () => void;
 }
 
-import useLockBodyScroll from '../hooks/useLockBodyScroll';
-
 export default function ImageLightbox({ src, alt = 'Image', onClose }: Props) {
   useLockBodyScroll(src !== null);
 
-  return (
+  // Close on Escape key
+  useEffect(() => {
+    if (!src) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [src, onClose]);
+
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
       {src && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[300] bg-black/95 backdrop-blur-md flex items-center justify-center p-4"
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-[300] bg-black/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
           onClick={e => { if (e.target === e.currentTarget) onClose(); }}
         >
+          {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors z-10"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white transition-all z-20 shadow-lg active:scale-95"
+            aria-label="Close image lightbox"
           >
             <X className="w-5 h-5 text-white" />
           </button>
 
-          <motion.img
-            initial={{ scale: 0.8, opacity: 0 }}
+          {/* Centered Image */}
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.8, opacity: 0 }}
-            transition={{ type: 'spring', damping: 22 }}
-            src={src}
-            alt={alt}
-            className="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-2xl shadow-black"
-          />
+            exit={{ scale: 0.9, opacity: 0 }}
+            transition={{ type: 'spring', damping: 25, stiffness: 320 }}
+            className="relative max-w-full max-h-full flex flex-col items-center justify-center"
+            onClick={e => e.stopPropagation()}
+          >
+            <img
+              src={src}
+              alt={alt}
+              className="max-w-[95vw] max-h-[88vh] object-contain rounded-2xl shadow-2xl shadow-black border border-white/10 no-lightbox select-none"
+            />
+            {alt && alt !== 'Image' && alt !== 'Zoomed Image' && (
+              <p className="mt-3 text-xs sm:text-sm text-white/70 bg-black/60 px-4 py-1.5 rounded-full border border-white/10 max-w-xs sm:max-w-md truncate text-center backdrop-blur-md">
+                {alt}
+              </p>
+            )}
+          </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
 

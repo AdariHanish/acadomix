@@ -1,9 +1,11 @@
 import { useEffect, useState, useMemo } from 'react';
-import { motion } from 'framer-motion';
+import { createPortal } from 'react-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Edit2, Trash2, Star, TrendingUp, X, Save, Search } from 'lucide-react';
 import { ProjectsDB } from '../../utils/storage';
 import { Project } from '../../types';
 import { SpinnerOverlay } from '../../components/Spinner';
+import useLockBodyScroll from '../../hooks/useLockBodyScroll';
 
 const categories = [
   { value: 'website', label: 'Web Dev' },
@@ -22,6 +24,17 @@ export default function AdminProjects() {
   const [editing, setEditing] = useState<Project | null>(null);
   const [form, setForm] = useState(empty);
   const [search, setSearch] = useState('');
+
+  useLockBodyScroll(showForm);
+
+  useEffect(() => {
+    if (!showForm) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowForm(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [showForm]);
 
   useEffect(() => { load(); }, []);
   const load = () => {
@@ -173,43 +186,60 @@ export default function AdminProjects() {
         </div>
       )}
 
-      {showForm && (
-        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4" onClick={() => setShowForm(false)}>
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
-            className="glass-card rounded-2xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
-            onClick={e => e.stopPropagation()}>
-            <div className="flex items-center justify-between mb-5">
-              <p className="text-[16px] font-bold text-white">{editing ? 'Edit' : 'Add'} Project</p>
-              <button onClick={() => setShowForm(false)} className="p-1.5 hover:bg-white/[0.05] rounded-lg"><X className="w-4 h-4 text-white/30" /></button>
-            </div>
-            <form onSubmit={submit} className="space-y-4">
-              <div><label className="block text-[11px] text-white/25 mb-1">Title</label><input type="text" required value={form.title} onChange={e => setForm({...form, title: e.target.value})} className={inputCls} /></div>
-              <div className="grid grid-cols-2 gap-3">
-                <div><label className="block text-[11px] text-white/25 mb-1">Category (Domain)</label><select value={form.category} onChange={e => setForm({...form, category: e.target.value as any})} className={`${inputCls} [&>option]:bg-black`}>{categories.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}</select></div>
-                <div><label className="block text-[11px] text-white/25 mb-1">Type</label><select value={form.year_type} onChange={e => setForm({...form, year_type: e.target.value})} className={`${inputCls} [&>option]:bg-black`}><option value="mini">Mini</option><option value="major">Major</option></select></div>
-              </div>
-              <div>
-                <label className="block text-[11px] text-white/25 mb-1 font-bold text-gold">Description (MANDATORY FORMAT)</label>
-                <textarea rows={4} required value={form.description} onChange={e => setForm({...form, description: e.target.value})} 
-                  placeholder="WHAT IT IS: ... &#10;HOW IT'S USEFUL: ..." 
-                  className={`${inputCls} resize-none border-gold/20 focus:border-gold/40`} />
-              </div>
-              <div className="grid grid-cols-3 gap-3">
-                <div><label className="block text-[11px] text-white/25 mb-1">Original ₹</label><input type="number" required value={form.original_price || ''} onChange={e => setForm({...form, original_price: +e.target.value})} className={inputCls} /></div>
-                <div><label className="block text-[11px] text-white/25 mb-1">Market ₹</label><input type="number" required value={form.market_price || ''} onChange={e => setForm({...form, market_price: +e.target.value})} className={inputCls} /></div>
-                <div><label className="block text-[11px] text-white/25 mb-1">Our Price ₹</label><input type="number" required value={form.our_price || ''} onChange={e => setForm({...form, our_price: +e.target.value})} className={inputCls} /></div>
-              </div>
-              <div><label className="block text-[11px] text-white/25 mb-1">Features (comma-separated)</label><input type="text" value={form.features} onChange={e => setForm({...form, features: e.target.value})} className={inputCls} /></div>
-              <div className="flex gap-5">
-                <label className="flex items-center gap-2 cursor-pointer text-[13px] text-white/50"><input type="checkbox" checked={form.is_popular} onChange={e => setForm({...form, is_popular: e.target.checked})} className="rounded" /> Popular</label>
-                <label className="flex items-center gap-2 cursor-pointer text-[13px] text-white/50"><input type="checkbox" checked={form.is_trending} onChange={e => setForm({...form, is_trending: e.target.checked})} className="rounded" /> Trending</label>
-              </div>
-              <button type="submit" className="w-full py-3 bg-crimson hover:bg-crimson-light text-white text-[13px] font-semibold rounded-xl transition-colors flex items-center justify-center gap-2">
-                <Save className="w-4 h-4" /> {editing ? 'Update' : 'Add'} Project
-              </button>
-            </form>
-          </motion.div>
-        </div>
+      {typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {showForm && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center z-[150] p-3 sm:p-4 overflow-y-auto"
+              onClick={() => setShowForm(false)}
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.94, y: 16 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.94, y: 16 }}
+                transition={{ type: 'spring', damping: 25, stiffness: 350 }}
+                className="glass-card rounded-2xl p-5 sm:p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar my-auto border border-white/10"
+                onClick={e => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-between mb-5">
+                  <p className="text-[16px] font-bold text-white">{editing ? 'Edit' : 'Add'} Project</p>
+                  <button onClick={() => setShowForm(false)} className="p-1.5 hover:bg-white/[0.08] rounded-lg transition-colors"><X className="w-4 h-4 text-white/50 hover:text-white" /></button>
+                </div>
+                <form onSubmit={submit} className="space-y-4">
+                  <div><label className="block text-[11px] text-white/30 uppercase mb-1 font-medium">Title</label><input type="text" required value={form.title} onChange={e => setForm({...form, title: e.target.value})} className={inputCls} /></div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div><label className="block text-[11px] text-white/30 uppercase mb-1 font-medium">Category (Domain)</label><select value={form.category} onChange={e => setForm({...form, category: e.target.value as any})} className={`${inputCls} [&>option]:bg-black`}>{categories.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}</select></div>
+                    <div><label className="block text-[11px] text-white/30 uppercase mb-1 font-medium">Type</label><select value={form.year_type} onChange={e => setForm({...form, year_type: e.target.value})} className={`${inputCls} [&>option]:bg-black`}><option value="mini">Mini</option><option value="major">Major</option></select></div>
+                  </div>
+                  <div>
+                    <label className="block text-[11px] text-gold mb-1 font-bold uppercase">Description (MANDATORY FORMAT)</label>
+                    <textarea rows={4} required value={form.description} onChange={e => setForm({...form, description: e.target.value})} 
+                      placeholder="WHAT IT IS: ... &#10;HOW IT'S USEFUL: ..." 
+                      className={`${inputCls} resize-none border-gold/20 focus:border-gold/40`} />
+                  </div>
+                  <div className="grid grid-cols-3 gap-3">
+                    <div><label className="block text-[11px] text-white/30 uppercase mb-1 font-medium">Original ₹</label><input type="number" required value={form.original_price || ''} onChange={e => setForm({...form, original_price: +e.target.value})} className={inputCls} /></div>
+                    <div><label className="block text-[11px] text-white/30 uppercase mb-1 font-medium">Market ₹</label><input type="number" required value={form.market_price || ''} onChange={e => setForm({...form, market_price: +e.target.value})} className={inputCls} /></div>
+                    <div><label className="block text-[11px] text-white/30 uppercase mb-1 font-medium">Our Price ₹</label><input type="number" required value={form.our_price || ''} onChange={e => setForm({...form, our_price: +e.target.value})} className={inputCls} /></div>
+                  </div>
+                  <div><label className="block text-[11px] text-white/30 uppercase mb-1 font-medium">Features (comma-separated)</label><input type="text" value={form.features} onChange={e => setForm({...form, features: e.target.value})} className={inputCls} /></div>
+                  <div className="flex gap-5">
+                    <label className="flex items-center gap-2 cursor-pointer text-[13px] text-white/60"><input type="checkbox" checked={form.is_popular} onChange={e => setForm({...form, is_popular: e.target.checked})} className="rounded" /> Popular</label>
+                    <label className="flex items-center gap-2 cursor-pointer text-[13px] text-white/60"><input type="checkbox" checked={form.is_trending} onChange={e => setForm({...form, is_trending: e.target.checked})} className="rounded" /> Trending</label>
+                  </div>
+                  <button type="submit" className="w-full py-3 bg-crimson hover:bg-crimson-light text-white text-[13px] font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 active:scale-95">
+                    <Save className="w-4 h-4" /> {editing ? 'Update' : 'Add'} Project
+                  </button>
+                </form>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
       )}
     </div>
   );

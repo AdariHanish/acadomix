@@ -1,9 +1,11 @@
 import { useEffect, useState, useMemo } from 'react';
-import { motion } from 'framer-motion';
+import { createPortal } from 'react-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Star, Check, X, Trash2, Eye, Calendar, GraduationCap, Search, Clock } from 'lucide-react';
 import { ReviewsDB } from '../../utils/storage';
 import { Review } from '../../types';
 import { SpinnerOverlay } from '../../components/Spinner';
+import useLockBodyScroll from '../../hooks/useLockBodyScroll';
 
 export default function AdminReviews() {
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -12,6 +14,17 @@ export default function AdminReviews() {
   const [selectedReview, setSelectedReview] = useState<Review | null>(null);
   const [search, setSearch] = useState('');
   const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest');
+
+  useLockBodyScroll(selectedReview !== null);
+
+  useEffect(() => {
+    if (!selectedReview) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedReview(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedReview]);
 
   useEffect(() => { loadReviews(); }, []);
   const loadReviews = () => {
@@ -191,54 +204,71 @@ export default function AdminReviews() {
         </div>
       )}
 
-      {selectedReview && (
-        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4" onClick={() => setSelectedReview(null)}>
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
-            className="glass-card rounded-2xl p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto"
-            onClick={e => e.stopPropagation()}>
-            <div className="flex items-center justify-between mb-5">
-              <p className="text-[16px] font-bold text-white">Review Details</p>
-              <button onClick={() => setSelectedReview(null)} className="p-1.5 hover:bg-white/[0.05] rounded-lg"><X className="w-4 h-4 text-white/30" /></button>
-            </div>
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-crimson/80 to-gold/80 flex items-center justify-center text-white font-bold">
-                  {selectedReview.student_name.split(' ').map(n => n[0]).join('').slice(0, 2)}
+      {typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {selectedReview && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center z-[150] p-3 sm:p-4 overflow-y-auto"
+              onClick={() => setSelectedReview(null)}
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.94, y: 16 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.94, y: 16 }}
+                transition={{ type: 'spring', damping: 25, stiffness: 350 }}
+                className="glass-card rounded-2xl p-5 sm:p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto custom-scrollbar my-auto border border-white/10"
+                onClick={e => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-between mb-5">
+                  <p className="text-[16px] font-bold text-white">Review Details</p>
+                  <button onClick={() => setSelectedReview(null)} className="p-1.5 hover:bg-white/[0.08] rounded-lg transition-colors"><X className="w-4 h-4 text-white/50 hover:text-white" /></button>
                 </div>
-                <div><p className="text-[15px] font-medium text-white">{selectedReview.student_name}</p><p className="text-[12px] text-white/25">{selectedReview.year_of_study} · {selectedReview.college_name}</p></div>
-              </div>
-              <div className="flex gap-0.5">{[1,2,3,4,5].map(s => <Star key={s} className={`w-5 h-5 ${s <= selectedReview.rating ? 'text-gold fill-gold' : 'text-white/10'}`} />)}</div>
-              <div><p className="text-[11px] text-white/20 uppercase tracking-wider mb-1">Project</p><p className="text-[14px] text-white/70">{selectedReview.project_name} ({selectedReview.project_type})</p></div>
-              <div><p className="text-[11px] text-white/20 uppercase tracking-wider mb-1">Date</p><p className="text-[14px] text-white/70">{new Date(selectedReview.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p></div>
-              <div><p className="text-[11px] text-white/20 uppercase tracking-wider mb-1">Experience</p><p className="text-[14px] text-white/50 italic">"{selectedReview.experience}"</p></div>
-              {selectedReview.pricing_review && <div><p className="text-[11px] text-white/20 uppercase tracking-wider mb-1">Pricing</p><p className="text-[14px] text-gold/60">{selectedReview.pricing_review}</p></div>}
-              {selectedReview.team_members && <div><p className="text-[11px] text-white/20 uppercase tracking-wider mb-1">Team Members</p><p className="text-[14px] text-crimson/60">{selectedReview.team_members}</p></div>}
-              {selectedReview.is_approved && (
-                <div className="flex items-center justify-between py-2 px-3 bg-white/[0.02] border border-white/5 rounded-xl mt-4">
-                  <span className="text-[12px] text-white/50">Show on Home Testimonials</span>
-                  <button 
-                    onClick={() => {
-                      const newVis = !selectedReview.visible_in_home;
-                      handleToggleHome(selectedReview.id, newVis);
-                      setSelectedReview({ ...selectedReview, visible_in_home: newVis });
-                    }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                      selectedReview.visible_in_home 
-                        ? 'bg-crimson text-white hover:bg-crimson-light' 
-                        : 'bg-white/5 text-white/60 hover:bg-white/10'
-                    }`}
-                  >
-                    {selectedReview.visible_in_home ? '★ Visible' : '☆ Pin to Home'}
-                  </button>
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-crimson/80 to-gold/80 flex items-center justify-center text-white font-bold shadow-md">
+                      {selectedReview.student_name.split(' ').map(n => n[0]).join('').slice(0, 2)}
+                    </div>
+                    <div><p className="text-[15px] font-medium text-white">{selectedReview.student_name}</p><p className="text-[12px] text-white/40">{selectedReview.year_of_study} · {selectedReview.college_name}</p></div>
+                  </div>
+                  <div className="flex gap-0.5">{[1,2,3,4,5].map(s => <Star key={s} className={`w-5 h-5 ${s <= selectedReview.rating ? 'text-gold fill-gold' : 'text-white/10'}`} />)}</div>
+                  <div><p className="text-[11px] text-white/30 uppercase tracking-wider mb-1">Project</p><p className="text-[14px] text-white/80">{selectedReview.project_name} ({selectedReview.project_type})</p></div>
+                  <div><p className="text-[11px] text-white/30 uppercase tracking-wider mb-1">Date</p><p className="text-[14px] text-white/80">{new Date(selectedReview.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p></div>
+                  <div><p className="text-[11px] text-white/30 uppercase tracking-wider mb-1">Experience</p><p className="text-[14px] text-white/60 italic">"{selectedReview.experience}"</p></div>
+                  {selectedReview.pricing_review && <div><p className="text-[11px] text-white/30 uppercase tracking-wider mb-1">Pricing</p><p className="text-[14px] text-gold/70">{selectedReview.pricing_review}</p></div>}
+                  {selectedReview.team_members && <div><p className="text-[11px] text-white/30 uppercase tracking-wider mb-1">Team Members</p><p className="text-[14px] text-crimson/70">{selectedReview.team_members}</p></div>}
+                  {selectedReview.is_approved && (
+                    <div className="flex items-center justify-between py-2.5 px-3 bg-white/[0.02] border border-white/5 rounded-xl mt-4">
+                      <span className="text-[12px] text-white/60">Show on Home Testimonials</span>
+                      <button 
+                        onClick={() => {
+                          const newVis = !selectedReview.visible_in_home;
+                          handleToggleHome(selectedReview.id, newVis);
+                          setSelectedReview({ ...selectedReview, visible_in_home: newVis });
+                        }}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                          selectedReview.visible_in_home 
+                            ? 'bg-crimson text-white hover:bg-crimson-light shadow-md shadow-crimson/20' 
+                            : 'bg-white/5 text-white/60 hover:bg-white/10'
+                        }`}
+                      >
+                        {selectedReview.visible_in_home ? '★ Visible' : '☆ Pin to Home'}
+                      </button>
+                    </div>
+                  )}
+                  <div className="flex gap-2 pt-4 border-t border-border">
+                    {!selectedReview.is_approved && <button onClick={() => handleApprove(selectedReview.id)} className="flex-1 py-2.5 bg-green-500 hover:bg-green-600 text-white text-[13px] font-medium rounded-xl transition-colors flex items-center justify-center gap-1.5"><Check className="w-4 h-4" /> Approve</button>}
+                    <button onClick={() => handleDelete(selectedReview.id)} className="flex-1 py-2.5 bg-red-500 hover:bg-red-600 text-white text-[13px] font-medium rounded-xl transition-colors flex items-center justify-center gap-1.5"><X className="w-4 h-4" /> {selectedReview.is_approved ? 'Remove' : 'Reject'}</button>
+                  </div>
                 </div>
-              )}
-              <div className="flex gap-2 pt-4 border-t border-border">
-                {!selectedReview.is_approved && <button onClick={() => handleApprove(selectedReview.id)} className="flex-1 py-2.5 bg-green-500 text-white text-[13px] font-medium rounded-xl hover:bg-green-600 transition-colors flex items-center justify-center gap-1.5"><Check className="w-4 h-4" /> Approve</button>}
-                <button onClick={() => handleDelete(selectedReview.id)} className="flex-1 py-2.5 bg-red-500 text-white text-[13px] font-medium rounded-xl hover:bg-red-600 transition-colors flex items-center justify-center gap-1.5"><X className="w-4 h-4" /> {selectedReview.is_approved ? 'Remove' : 'Reject'}</button>
-              </div>
-            </div>
-          </motion.div>
-        </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
       )}
     </div>
   );

@@ -31,7 +31,7 @@ export default function CTA() {
             Ready to ace
             <br /><span className="text-gradient">your project?</span>
           </h2>
-          <p className="text-xs sm:text-base text-white/35 max-w-lg mx-auto mb-6 sm:mb-8">
+          <p className="text-xs sm:text-base text-white/70 max-w-lg mx-auto mb-6 sm:mb-8">
             Don't let deadlines stress you out. Get expert help and focus on what matters — your learning.
           </p>
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4">

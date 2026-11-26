@@ -121,20 +121,20 @@ export default function Pricing() {
               )}
               <div className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br ${plan.gradient} flex items-center justify-center text-white mb-3 sm:mb-4`}>{plan.icon}</div>
               <h3 className="text-base sm:text-lg font-bold text-white mb-0.5">{plan.name}</h3>
-              <p className="text-[11px] sm:text-xs text-white/30 mb-3 sm:mb-4">{plan.desc}</p>
+              <p className="text-[11px] sm:text-xs text-white/55 mb-3 sm:mb-4">{plan.desc}</p>
               <div className="mb-5 sm:mb-6">
                 {plan.originalPrice && (
-                  <div className="text-white/30 text-xs line-through mb-0.5">{plan.originalPrice}</div>
+                  <div className="text-white/40 text-xs line-through mb-0.5">{plan.originalPrice}</div>
                 )}
                 <span className="text-2xl sm:text-3xl font-bold text-gradient">{plan.price}</span>
-                <span className="text-[10px] sm:text-xs text-white/20 ml-1.5">/ {plan.period}</span>
+                <span className="text-[10px] sm:text-xs text-white/40 ml-1.5">/ {plan.period}</span>
                 {offerActive && plan.originalPrice && (
-                  <span className="ml-2 px-2 py-0.5 rounded-full bg-gold/15 text-gold text-[9px] font-bold uppercase">Offer Price</span>
+                  <span className="ml-2 px-2.5 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30 text-[9px] font-bold uppercase shadow-sm shadow-gold/10">Offer Price</span>
                 )}
               </div>
               <ul className="space-y-2.5 mb-6 sm:mb-8 flex-1">
                 {plan.features.map((f, j) => (
-                  <li key={j} className="flex items-start gap-2.5 text-[11px] sm:text-sm text-white/50">
+                  <li key={j} className="flex items-start gap-2.5 text-[11px] sm:text-sm text-white/75 font-medium">
                     <Check className={`w-4 h-4 ${plan.check} flex-shrink-0 mt-0.5`} /> {f}
                   </li>
                 ))}

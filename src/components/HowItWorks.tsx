@@ -31,7 +31,7 @@ export default function HowItWorks() {
                 {item.icon}
               </div>
               <h3 className="text-xs sm:text-base font-semibold text-white mb-1 sm:mb-2">{item.title}</h3>
-              <p className="text-[10px] sm:text-sm text-white/35 leading-relaxed">{item.desc}</p>
+              <p className="text-[10px] sm:text-sm text-white/65 leading-relaxed">{item.desc}</p>
             </motion.div>
           ))}
         </div>

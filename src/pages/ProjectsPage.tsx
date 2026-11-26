@@ -143,30 +143,30 @@ export default function ProjectsPage() {
                   >
                     <div className="flex flex-wrap gap-1.5 p-5 pb-0">
                       {project.is_popular && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gold/10 text-gold text-[10px] font-bold uppercase tracking-wider">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gold/15 text-gold border border-gold/30 shadow-sm shadow-gold/20 text-[10px] font-bold uppercase tracking-wider">
                           <Star className="w-3 h-3 fill-gold" /> Popular
                         </span>
                       )}
                       {project.is_trending && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-crimson/10 text-crimson text-[10px] font-bold uppercase tracking-wider">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-crimson/15 text-crimson border border-crimson/30 shadow-sm shadow-crimson/20 text-[10px] font-bold uppercase tracking-wider">
                           <TrendingUp className="w-3 h-3" /> Trending
                         </span>
                       )}
                       {(!project.is_popular && !project.is_trending) && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 text-white/60 text-[10px] font-bold uppercase tracking-wider">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 text-white/70 border border-white/15 text-[10px] font-bold uppercase tracking-wider">
                           <Star className="w-3 h-3" /> Normal
                         </span>
                       )}
                     </div>
 
                     <div className="p-6 flex flex-col flex-1">
-                      <p className="text-[10px] text-white/50 uppercase tracking-widest mb-1">{project.category} · {project.year_type}</p>
+                      <p className="text-[10px] text-gold/70 uppercase tracking-widest font-semibold mb-1">{project.category} · {project.year_type}</p>
                       <h3 className="text-xl font-bold text-white mb-3 group-hover:text-gold transition-colors">{project.title}</h3>
                       <p className="text-sm text-white/65 leading-relaxed mb-6 flex-1 line-clamp-3">{project.description}</p>
                       
                       <div className="flex flex-wrap gap-2 mb-6">
                         {project.features.split(',').slice(0, 3).map((f, j) => (
-                          <span key={j} className="text-[10px] px-2.5 py-1 rounded-lg bg-white/10 text-white/60 border border-white/10">{f.trim()}</span>
+                          <span key={j} className="text-[10px] px-2.5 py-1 rounded-lg glass text-white/75 font-medium">{f.trim()}</span>
                         ))}
                       </div>
 
