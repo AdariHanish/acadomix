@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Shield } from 'lucide-react';
@@ -19,6 +19,7 @@ const routeLinks = [
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState('');
+  const navScrollRef = useRef<HTMLElement>(null);
   const [logoSrc, setLogoSrc] = useState(() => {
     return localStorage.getItem('acadomix_cached_logo') || '/images/logo.png';
   });
@@ -70,25 +71,25 @@ export default function Navbar() {
     if (!isHome) setActiveSection('');
   }, [isHome]);
 
-  // Center active navigation button horizontally in its container
+  // Center active navigation button horizontally inside nav pill ONLY (never hijack window scroll!)
+  const centerNavPill = useCallback((elId: string) => {
+    const container = navScrollRef.current;
+    const activeEl = document.getElementById(elId);
+    if (!container || !activeEl) return;
+    const targetLeft = activeEl.offsetLeft - container.clientWidth / 2 + activeEl.clientWidth / 2;
+    container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+  }, []);
+
   useEffect(() => {
-    if (activeSection) {
-      const activeEl = document.getElementById(`nav-btn-${activeSection}`);
-      if (activeEl) {
-        activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
-    }
-  }, [activeSection]);
+    if (activeSection) centerNavPill(`nav-btn-${activeSection}`);
+  }, [activeSection, centerNavPill]);
 
   useEffect(() => {
     if (!isHome) {
       const pageName = location.pathname.replace('/', '').toLowerCase();
-      const activeEl = document.getElementById(`nav-btn-${pageName}`);
-      if (activeEl) {
-        activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
+      centerNavPill(`nav-btn-${pageName}`);
     }
-  }, [location.pathname, isHome]);
+  }, [location.pathname, isHome, centerNavPill]);
 
   const scrollTo = (id: string) => {
     if (isHome) {
@@ -134,7 +135,7 @@ export default function Navbar() {
                 e.stopPropagation();
                 window.dispatchEvent(new CustomEvent('open-lightbox', { detail: { src: logoSrc, alt: 'Acadomix Logo' } }));
               }}
-              className="h-11 w-11 sm:h-13 sm:w-13 rounded-2xl object-contain cursor-pointer active:scale-95 transition-transform shadow-lg shadow-crimson/20 border border-gold/30 hover:border-gold transition-colors"
+              className="h-10 w-10 sm:h-12 sm:w-12 rounded-xl sm:rounded-2xl object-contain cursor-pointer active:scale-95 transition-transform shadow-lg shadow-crimson/20 border border-gold/30 hover:border-gold"
             />
             <Link
               to="/"
@@ -144,15 +145,15 @@ export default function Navbar() {
               <span className="text-xs sm:text-lg md:text-2xl font-black tracking-[0.1em] sm:tracking-[0.15em] text-gradient uppercase leading-none">
                 ACADOMIX
               </span>
-              <span className="text-[6px] sm:text-[9px] md:text-[10px] font-extrabold text-gradient tracking-[0.02em] sm:tracking-[0.05em] uppercase leading-none mt-0.5 sm:mt-1">
+              <span className="text-[7px] sm:text-[9px] md:text-[10px] font-extrabold text-gradient tracking-[0.02em] sm:tracking-[0.05em] uppercase leading-none mt-0.5 sm:mt-1">
                 {tagline}
               </span>
             </Link>
           </div>
 
-          {/* Nav Links - Unified Solid Glass Pill */}
-          <div className="flex-1 max-w-[50%] sm:max-w-xl mx-2 sm:mx-4 overflow-hidden flex justify-center">
-            <nav className="flex items-center gap-1 sm:gap-2 px-3 py-1 sm:py-1.5 rounded-full glass-pill-solid border border-gold/25 overflow-x-auto small-header-scrollbar whitespace-nowrap max-w-full">
+          {/* Nav Links - Unified Translucent Glass Pill */}
+          <div className="flex-1 min-w-0 max-w-full sm:max-w-xl mx-2 sm:mx-4 overflow-hidden flex justify-center">
+            <nav ref={navScrollRef} className="relative flex items-center gap-0.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full glass-pill-solid border border-gold/25 overflow-x-auto small-header-scrollbar whitespace-nowrap max-w-full">
               {sectionLinks.map((link) => (
                 <button
                   key={link.name}
@@ -180,7 +181,7 @@ export default function Navbar() {
 
           {/* Admin + CTA */}
           <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
-            <Link to="/admin" className="p-1.5 text-white/30 hover:text-gold active:text-crimson transition-colors" title="Admin">
+            <Link to="/admin" className="p-1.5 text-white/45 hover:text-gold active:text-crimson transition-colors" title="Admin">
               <Shield className="w-4 h-4" />
             </Link>
             <button

@@ -60,12 +60,12 @@ export default function Contact() {
   };
 
   const inputCls = "w-full px-3 sm:px-4 py-3 glass-input rounded-xl text-white text-xs sm:text-sm placeholder-white/25 focus:outline-none";
-  const labelCls = "block text-[9px] sm:text-[11px] text-gold/40 mb-1 sm:mb-1.5 uppercase tracking-wider font-medium";
+  const labelCls = "block text-[10px] sm:text-xs text-gold/65 mb-1 sm:mb-1.5 uppercase tracking-wider font-medium";
 
   return (
     <section id="contact" className="relative section-glow overflow-hidden vintage-pinstripe">
       <div className="container-responsive relative z-10">
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.15 }} transition={{ duration: 0.7 , ease: "easeOut" }}
+        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.05 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="section-header">
           <span className="section-badge glass-pill-solid text-gold">Get In Touch</span>
           <h2 className="text-section text-white">Let's <span className="text-gradient">build together.</span></h2>
@@ -74,7 +74,7 @@ export default function Contact() {
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 sm:gap-6 lg:gap-8">
           {/* Form */}
-          <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: false, amount: 0.1 }} transition={{ duration: 0.8 , ease: "easeOut" }}
+          <motion.div initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.05 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-3">
             <div className="glass-card rounded-2xl p-4 sm:p-6 lg:p-8">
               <h3 className="text-sm sm:text-lg font-bold text-white mb-4 sm:mb-5">📩 Send Your Requirements</h3>
@@ -116,7 +116,7 @@ export default function Contact() {
           </motion.div>
 
           {/* Info */}
-          <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: false, amount: 0.1 }} transition={{ duration: 0.8, delay: 0.1 , ease: "easeOut" }}
+          <motion.div initial={{ opacity: 0, x: 16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.05 }} transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-2 space-y-3 sm:space-y-4">
             <div className="glass-card rounded-2xl p-4 sm:p-5">
               <h3 className="text-xs sm:text-base font-bold text-white mb-3 sm:mb-4">📍 Contact Information</h3>
@@ -130,8 +130,8 @@ export default function Contact() {
                   <a key={i} href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="flex items-start gap-2.5 sm:gap-3 group active:bg-white/5 rounded-lg p-1 -m-1 transition-colors">
                     <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg glass flex items-center justify-center text-white/40 flex-shrink-0 ${c.color} transition-colors`}>{c.icon}</div>
                     <div>
-                      <p className="text-[9px] sm:text-[11px] text-white/20 uppercase tracking-wider">{c.label}</p>
-                      <p className="text-[11px] sm:text-sm text-white/60 group-hover:text-white transition-colors">{c.value}</p>
+                      <p className="text-[10px] sm:text-[11px] text-white/50 uppercase tracking-wider">{c.label}</p>
+                      <p className="text-xs sm:text-sm text-white/80 group-hover:text-white transition-colors">{c.value}</p>
                     </div>
                   </a>
                 ))}
@@ -158,7 +158,7 @@ export default function Contact() {
             >
               <p className="text-xl sm:text-2xl mb-1">🎓</p>
               <p className="text-gold text-xs sm:text-sm font-semibold">Student Discount</p>
-              <p className="text-white/30 text-[10px] sm:text-xs mt-1">Show college ID → Get <span className="text-gradient font-bold">10% OFF</span></p>
+              <p className="text-white/65 text-[11px] sm:text-xs mt-1">Show college ID → Get <span className="text-gradient font-bold">10% OFF</span></p>
               <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs text-crimson mt-2 group-hover:text-gold transition-colors">
                 Claim Now <ArrowRight className="w-3 h-3" />
               </span>
@@ -168,10 +168,10 @@ export default function Contact() {
 
         {/* Ending Payment Strip — Between Contact and Footer */}
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.8 , ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mt-10 sm:mt-14"
         >
           <div className="p-5 sm:p-7 rounded-2xl sm:rounded-3xl glass-card max-w-2xl mx-auto border border-gold/30 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4">

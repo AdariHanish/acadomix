@@ -94,15 +94,15 @@ export default function StudentDiscountModal({ isOpen, onClose }: Props) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: 0.35, ease: 'easeOut' }}
           className="fixed inset-0 z-[200] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
           onClick={e => { if (e.target === e.currentTarget) onClose(); }}
         >
           <motion.div
-            initial={{ scale: 0.92, opacity: 0, y: 16 }}
+            initial={{ scale: 0.94, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.92, opacity: 0, y: 16 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 350 }}
+            exit={{ scale: 0.96, opacity: 0, y: 12 }}
+            transition={{ type: 'spring', damping: 28, stiffness: 220, mass: 0.9 }}
             className="w-full max-w-md max-h-[92vh] flex flex-col glass-card rounded-[28px] sm:rounded-[32px] border border-gold/30 shadow-[0_0_80px_rgba(212,168,83,0.15)] relative overflow-hidden my-auto"
           >
             {/* Ambient glows */}

@@ -87,7 +87,7 @@ export default function Pricing() {
   return (
     <section id="pricing" className="relative section-glow overflow-hidden vintage-pinstripe">
       <div className="container-responsive relative z-10">
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.15 }} transition={{ duration: 0.7 , ease: "easeOut" }}
+        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.05 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="section-header">
           <span className="section-badge glass-pill-solid text-crimson">Pricing Plans</span>
           <h2 className="text-section text-white">
@@ -105,29 +105,29 @@ export default function Pricing() {
                 <p className="text-gold font-bold text-sm">🎉 {settings.offer_reason}</p>
               </div>
               <OfferCountdown endTime={settings.offer_end_time!} />
-              <p className="text-[10px] text-white/30">Offer prices active — ends automatically when timer hits zero</p>
+              <p className="text-[10px] text-white/60">Offer prices active — ends automatically when timer hits zero</p>
             </motion.div>
           )}
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-5 lg:gap-6 max-w-5xl mx-auto pt-4">
           {plans.map((plan, i) => (
-            <motion.div key={i} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.1 }} transition={{ duration: 0.8, delay: i * 0.12 , ease: "easeOut" }}
-              className={`relative glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:p-7 flex flex-col ${plan.popular ? 'md:-mt-3 md:mb-[-12px] ring-2 ring-crimson/40' : ''}`}>
+            <motion.div key={i} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.05 }} transition={{ duration: 0.45, delay: Math.min(i * 0.07, 0.2), ease: [0.22, 1, 0.36, 1] }}
+              className={`relative glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:p-7 flex flex-col ${plan.popular ? 'md:-translate-y-2 ring-2 ring-crimson/40' : ''}`}>
               {plan.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-crimson via-gold-dark to-gold text-white text-[9px] sm:text-[10px] font-bold rounded-full uppercase tracking-wider shadow-lg shadow-crimson/30">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-crimson via-gold-dark to-gold text-white text-[9px] sm:text-[10px] font-bold rounded-full uppercase tracking-wider shadow-lg shadow-crimson/30 whitespace-nowrap">
                   ⚡ Most Popular
                 </div>
               )}
               <div className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br ${plan.gradient} flex items-center justify-center text-white mb-3 sm:mb-4`}>{plan.icon}</div>
               <h3 className="text-base sm:text-lg font-bold text-white mb-0.5">{plan.name}</h3>
-              <p className="text-[11px] sm:text-xs text-white/55 mb-3 sm:mb-4">{plan.desc}</p>
+              <p className="text-[11px] sm:text-xs text-white/60 mb-3 sm:mb-4">{plan.desc}</p>
               <div className="mb-5 sm:mb-6">
                 {plan.originalPrice && (
-                  <div className="text-white/40 text-xs line-through mb-0.5">{plan.originalPrice}</div>
+                  <div className="text-white/45 text-xs line-through mb-0.5">{plan.originalPrice}</div>
                 )}
                 <span className="text-2xl sm:text-3xl font-bold text-gradient">{plan.price}</span>
-                <span className="text-[10px] sm:text-xs text-white/40 ml-1.5">/ {plan.period}</span>
+                <span className="text-[10px] sm:text-xs text-white/55 ml-1.5">/ {plan.period}</span>
                 {offerActive && plan.originalPrice && (
                   <span className="ml-2 px-2.5 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30 text-[9px] font-bold uppercase shadow-sm shadow-gold/10">Offer Price</span>
                 )}

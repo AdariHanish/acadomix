@@ -117,7 +117,7 @@ export default function Hero() {
           style={{ animation: 'orbFloat2 16s ease-in-out infinite 1s', willChange: 'transform' }} />
       </div>
 
-      <div className="relative z-10 container-responsive text-center pt-20 sm:pt-24">
+      <div className="relative z-10 container-responsive text-center pt-24 sm:pt-28 pb-20 sm:pb-24">
         {/* Solid Glassmorphic Badge Pill — No see-through, 100% visible text */}
         <motion.div
           initial={{ opacity: 0, y: 10, scale: 0.95 }}
@@ -141,7 +141,7 @@ export default function Hero() {
 
         {/* Sub */}
         <motion.p initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-          className="text-body text-white/40 max-w-2xl mx-auto mb-8 sm:mb-10 px-4">
+          className="text-body text-white/65 max-w-2xl mx-auto mb-8 sm:mb-10 px-4">
           Mini projects, major projects, research papers, websites — delivered
           with <span className="text-crimson font-semibold">zero plagiarism</span> at
           <span className="text-gold font-semibold"> student-friendly prices</span>.
@@ -185,20 +185,20 @@ export default function Hero() {
                 <>
                   <div className={`${stat.color} mb-2 flex justify-center`}>{stat.icon}</div>
                   <div className="text-lg sm:text-2xl lg:text-3xl font-bold text-gradient mb-1">{stat.value}</div>
-                  <div className="text-[9px] sm:text-xs text-white/60 uppercase tracking-wider font-medium">{stat.label}</div>
+                  <div className="text-[10px] sm:text-xs text-white/65 uppercase tracking-wider font-medium">{stat.label}</div>
                 </>
               );
 
               if (stat.link) {
                 return (
-                  <Link key={i} to={stat.link} className="glass-card rounded-2xl p-3 sm:p-5 text-center active:bg-white/5 transition-colors hover:scale-105 cursor-pointer block">
+                  <Link key={i} to={stat.link} className="glass-card rounded-2xl p-3.5 sm:p-5 text-center active:bg-white/5 transition-all duration-300 hover:scale-105 cursor-pointer block">
                     {CardContent}
                   </Link>
                 );
               }
 
               return (
-                <div key={i} className="glass-card rounded-2xl p-3 sm:p-5 text-center active:bg-white/5 transition-colors">
+                <div key={i} className="glass-card rounded-2xl p-3.5 sm:p-5 text-center active:bg-white/5 transition-all duration-300">
                   {CardContent}
                 </div>
               );
@@ -206,24 +206,24 @@ export default function Hero() {
           </div>
 
           <div className="mt-4 sm:mt-6 max-w-4xl mx-auto px-4">
-            <Link to="/reviews" className="glass-card rounded-2xl p-4 sm:p-5 text-center hover:scale-[1.02] transition-transform cursor-pointer block">
+            <Link to="/reviews" className="glass-card rounded-2xl p-4 sm:p-5 text-center hover:scale-[1.02] transition-all duration-300 cursor-pointer block">
               <p className="text-[10px] sm:text-xs text-gold/80 font-bold uppercase tracking-[0.15em] mb-4 flex items-center justify-center gap-2">
                 <Users className="w-3 h-3 sm:w-4 sm:h-4" /> Acadomix Customers
               </p>
-              <div className="flex flex-wrap justify-around items-center gap-4">
-                <div className="flex-1 min-w-[100px]">
+              <div className="grid grid-cols-3 sm:flex sm:justify-around items-center gap-2 sm:gap-4">
+                <div className="sm:flex-1 min-w-0">
                   <p className="text-xl sm:text-2xl font-bold text-gradient">{teamStats.teams}</p>
-                  <p className="text-[10px] sm:text-xs text-white/60 uppercase tracking-wider font-medium mt-1">Teams</p>
+                  <p className="text-[10px] sm:text-xs text-white/65 uppercase tracking-wider font-medium mt-1">Teams</p>
                 </div>
                 <div className="w-px h-8 bg-white/10 hidden sm:block" />
-                <div className="flex-1 min-w-[100px]">
+                <div className="sm:flex-1 min-w-0">
                   <p className="text-xl sm:text-2xl font-bold text-gradient">{teamStats.members}</p>
-                  <p className="text-[10px] sm:text-xs text-white/60 uppercase tracking-wider font-medium mt-1">Team Members</p>
+                  <p className="text-[10px] sm:text-xs text-white/65 uppercase tracking-wider font-medium mt-1">Team Members</p>
                 </div>
                 <div className="w-px h-8 bg-white/10 hidden sm:block" />
-                <div className="flex-1 min-w-[100px]">
+                <div className="sm:flex-1 min-w-0">
                   <p className="text-xl sm:text-2xl font-bold text-gradient">{teamStats.individuals}</p>
-                  <p className="text-[10px] sm:text-xs text-white/60 uppercase tracking-wider font-medium mt-1">Individuals</p>
+                  <p className="text-[10px] sm:text-xs text-white/65 uppercase tracking-wider font-medium mt-1">Individuals</p>
                 </div>
               </div>
             </Link>

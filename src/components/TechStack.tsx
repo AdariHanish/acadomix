@@ -71,23 +71,21 @@ export default function TechStack() {
   const filtered = activeCategory === 'All' ? tech : tech.filter(t => t.category === activeCategory);
 
   return (
-    <section className="relative overflow-hidden">
-      <div className="gold-divider mb-10" />
-      
-      {/* Title Centered at Top */}
-      <div className="container-responsive mb-10 text-center">
-        <span className="section-badge glass text-gold/70">Technologies We Master</span>
+    <section className="relative section-glow overflow-hidden vintage-pinstripe">
+      {/* Title Centered at Top — generous clear spacing above marquee */}
+      <div className="container-responsive mb-5 sm:mb-6 text-center relative z-10">
+        <span className="section-badge glass-pill-solid text-gold">Technologies We Master</span>
       </div>
 
       {/* Scrolling Marquee Animation */}
-      <div className="relative">
+      <div className="relative z-10 overflow-x-clip py-4">
         <motion.div
           animate={{ x: ['0%', '-50%'] }}
           transition={{ duration: 35, repeat: Infinity, ease: 'linear' }}
-          className="flex gap-2 sm:gap-3"
+          className="flex w-max gap-2.5 sm:gap-3 pr-2.5 sm:pr-3"
         >
           {[...marqueeItems, ...marqueeItems].map((t, i) => (
-            <div key={i} className="flex-shrink-0 glass-card rounded-full px-3 sm:px-5 py-2 sm:py-2.5 flex items-center gap-1.5 sm:gap-2 border border-white/[0.04]">
+            <div key={i} className="flex-shrink-0 glass-card tech-marquee-chip rounded-full px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center gap-1.5 sm:gap-2">
               {/* Dynamic Crisp Brand Mask Icon in exact brand color */}
               <div
                 className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0"
@@ -103,24 +101,22 @@ export default function TechStack() {
                   maskSize: 'contain',
                 }}
               />
-              <span className="text-[10px] sm:text-xs text-white/35 font-medium whitespace-nowrap">{t.name}</span>
+              <span className="text-[10px] sm:text-xs text-white/80 font-medium whitespace-nowrap">{t.name}</span>
             </div>
           ))}
         </motion.div>
       </div>
 
-      {/* Button below scrolling animation, centered */}
-      <div className="flex justify-center mt-10">
+      {/* Button below scrolling animation, centered — matching top spacing */}
+      <div className="flex justify-center mt-5 sm:mt-6 relative z-10">
         <button
           onClick={() => setShowAll(true)}
-          className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full border border-gold/25 bg-gold/5 text-gold/70 hover:bg-gold/10 hover:border-gold/50 hover:text-gold text-xs sm:text-sm font-semibold transition-all active:scale-95 group shadow-lg shadow-crimson/5"
+          className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full border border-gold/25 bg-gold/5 text-gold/80 hover:bg-gold/10 hover:border-gold/50 hover:text-gold text-xs sm:text-sm font-semibold transition-all active:scale-95 group shadow-lg shadow-crimson/5"
         >
           <Layers className="w-4 h-4 group-hover:rotate-12 transition-transform" />
           View All Technologies
         </button>
       </div>
-
-      <div className="gold-divider mt-12" />
 
       {/* VIEW ALL POPUP — Rendered via Portal for perfect fixed positioning & isolation */}
       {typeof document !== 'undefined' && createPortal(
@@ -130,15 +126,15 @@ export default function TechStack() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.35, ease: 'easeOut' }}
               className="fixed inset-0 z-[150] bg-black/90 backdrop-blur-2xl flex items-center justify-center p-3 sm:p-6 overflow-hidden"
               onClick={e => { if (e.target === e.currentTarget) setShowAll(false); }}
             >
               <motion.div
-                initial={{ scale: 0.92, opacity: 0, y: 16 }}
+                initial={{ scale: 0.94, opacity: 0, y: 20 }}
                 animate={{ scale: 1, opacity: 1, y: 0 }}
-                exit={{ scale: 0.92, opacity: 0, y: 16 }}
-                transition={{ type: 'spring', damping: 25, stiffness: 350 }}
+                exit={{ scale: 0.96, opacity: 0, y: 12 }}
+                transition={{ type: 'spring', damping: 28, stiffness: 220, mass: 0.9 }}
                 className="w-full max-w-4xl h-[92vh] sm:h-[88vh] max-h-[850px] flex flex-col rounded-[24px] sm:rounded-[36px] overflow-hidden relative shadow-[0_0_80px_rgba(220,20,60,0.15),0_0_40px_rgba(212,168,83,0.12)] border border-gold/30"
                 style={{
                   background: 'linear-gradient(135deg, rgba(30,5,5,0.97) 0%, rgba(18,8,2,0.98) 50%, rgba(25,8,3,0.97) 100%)',

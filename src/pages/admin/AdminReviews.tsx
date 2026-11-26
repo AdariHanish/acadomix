@@ -185,16 +185,16 @@ export default function AdminReviews() {
                       </button>
                     )}
                   </div>
-                  <div className="flex flex-wrap gap-3 text-[12px] text-white/25 mb-2">
+                  <div className="flex flex-wrap gap-3 text-[12px] text-white/55 mb-2">
                     <span className="flex items-center gap-1"><GraduationCap className="w-3 h-3" /> {r.college_name}</span>
                     <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {new Date(r.date).toLocaleDateString()}</span>
                   </div>
-                  <p className="text-[12px] text-crimson/70 mb-1">Project: {r.project_name} ({r.project_type})</p>
-                  <div className="flex gap-0.5 mb-2">{[1,2,3,4,5].map(s => <Star key={s} className={`w-3 h-3 ${s <= r.rating ? 'text-gold fill-gold' : 'text-white/10'}`} />)}</div>
-                  <p className="text-[13px] text-white/40 italic line-clamp-2">"{r.experience}"</p>
+                  <p className="text-[12px] text-crimson/85 mb-1">Project: {r.project_name} ({r.project_type})</p>
+                  <div className="flex gap-0.5 mb-2">{[1,2,3,4,5].map(s => <Star key={s} className={`w-3 h-3 ${s <= r.rating ? 'text-gold fill-gold' : 'text-white/15'}`} />)}</div>
+                  <p className="text-[13px] text-white/65 italic line-clamp-2">"{r.experience}"</p>
                 </div>
                 <div className="flex gap-1.5">
-                  <button onClick={() => setSelectedReview(r)} className="p-2 rounded-lg bg-white/[0.03] text-white/25 hover:text-white hover:bg-white/[0.08] transition-all"><Eye className="w-4 h-4" /></button>
+                  <button onClick={() => setSelectedReview(r)} className="p-2 rounded-lg bg-white/[0.04] text-white/55 hover:text-white hover:bg-white/[0.08] transition-all"><Eye className="w-4 h-4" /></button>
                   {!r.is_approved && <button onClick={() => handleApprove(r.id)} className="p-2 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 transition-all"><Check className="w-4 h-4" /></button>}
                   <button onClick={() => handleDelete(r.id)} className="p-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-all"><Trash2 className="w-4 h-4" /></button>
                 </div>
@@ -211,15 +211,15 @@ export default function AdminReviews() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.35, ease: 'easeOut' }}
               className="fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center z-[150] p-3 sm:p-4 overflow-y-auto"
               onClick={() => setSelectedReview(null)}
             >
               <motion.div
-                initial={{ opacity: 0, scale: 0.94, y: 16 }}
+                initial={{ opacity: 0, scale: 0.94, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.94, y: 16 }}
-                transition={{ type: 'spring', damping: 25, stiffness: 350 }}
+                exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                transition={{ type: 'spring', damping: 28, stiffness: 220, mass: 0.9 }}
                 className="glass-card rounded-2xl p-5 sm:p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto custom-scrollbar my-auto border border-white/10"
                 onClick={e => e.stopPropagation()}
               >

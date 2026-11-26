@@ -60,9 +60,10 @@ export default function Testimonials() {
 
       <div className="container-responsive relative z-10">
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: false, amount: 0.1 }}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="section-header"
         >
           <span className="section-badge glass-pill-solid text-crimson">
@@ -74,17 +75,17 @@ export default function Testimonials() {
           <p className="section-sub">
             Real feedback from our happy students across various engineering colleges.
           </p>
-          <p className="text-white/30 text-sm font-medium tracking-widest mt-4 flex items-center justify-center gap-1.5 flex-wrap">
-            ✦ Scrolling through {homeVisibleReviews.length > 0 ? <span className="text-gold/70 font-semibold">featured reviews</span> : <span className="text-gold/70 font-semibold">the 10 newest reviews</span>} ✦
+          <p className="text-white/50 text-xs sm:text-sm font-medium tracking-widest mt-4 flex items-center justify-center gap-1.5 flex-wrap">
+            ✦ Scrolling through {homeVisibleReviews.length > 0 ? <span className="text-gold/80 font-semibold">featured reviews</span> : <span className="text-gold/80 font-semibold">the 10 newest reviews</span>} ✦
           </p>
         </motion.div>
       </div>
 
-      {/* Marquee Container */}
-      <div className="relative w-full overflow-hidden flex pb-8">
-        <div className="flex w-max animate-marquee gap-6 px-3 hover:[animation-play-state:paused]">
-          {marqueeReviews.map((r, i) => (
-            <div key={i} onClick={() => setSelectedReview(r)} className="w-[310px] sm:w-[410px] flex-shrink-0 glass-card p-5 sm:p-7 rounded-[26px] sm:rounded-[32px] transition-all flex flex-col group cursor-pointer active:scale-95">
+      {/* Marquee Container — items duplicated so translateX(-50%) loops seamlessly */}
+      <div className="relative w-full overflow-x-clip flex pt-4 pb-8">
+        <div className="flex w-max animate-marquee gap-6 pr-6 hover:[animation-play-state:paused]">
+          {[...marqueeReviews, ...marqueeReviews].map((r, i) => (
+            <div key={`${r.id}-${i}`} onClick={() => setSelectedReview(r)} className="w-[285px] sm:w-[400px] flex-shrink-0 glass-card p-5 sm:p-7 rounded-[26px] sm:rounded-[32px] transition-all flex flex-col group cursor-pointer active:scale-95">
               <div className="flex items-center justify-between mb-3">
                 <Quote className="w-6 h-6 text-crimson/50 group-hover:text-gold transition-colors" />
                 <div className="flex gap-0.5">
@@ -147,15 +148,15 @@ export default function Testimonials() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
+                transition={{ duration: 0.35, ease: 'easeOut' }}
                 className="fixed inset-0 z-[140] bg-black/90 backdrop-blur-md p-3 sm:p-6 md:p-10 flex items-center justify-center overflow-hidden"
                 onClick={e => { if (e.target === e.currentTarget) setShowAll(false); }}
               >
                 <motion.div
-                  initial={{ scale: 0.94, opacity: 0, y: 16 }}
+                  initial={{ scale: 0.94, opacity: 0, y: 20 }}
                   animate={{ scale: 1, opacity: 1, y: 0 }}
-                  exit={{ scale: 0.94, opacity: 0, y: 16 }}
-                  transition={{ type: 'spring', damping: 25, stiffness: 350 }}
+                  exit={{ scale: 0.96, opacity: 0, y: 12 }}
+                  transition={{ type: 'spring', damping: 28, stiffness: 220, mass: 0.9 }}
                   className="w-full max-w-6xl h-[92vh] sm:h-[88vh] max-h-[880px] flex flex-col bg-[#100810] border border-gold/30 rounded-2xl sm:rounded-[36px] overflow-hidden shadow-[0_0_80px_rgba(220,20,60,0.18),0_0_40px_rgba(212,168,83,0.12)]"
                 >
                   {/* Header */}
@@ -266,15 +267,15 @@ export default function Testimonials() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
+                transition={{ duration: 0.35, ease: 'easeOut' }}
                 className="fixed inset-0 z-[160] bg-black/90 backdrop-blur-xl p-3 sm:p-6 flex items-center justify-center overflow-hidden"
                 onClick={() => setSelectedReview(null)}
               >
                 <motion.div
-                  initial={{ scale: 0.92, opacity: 0, y: 16 }}
+                  initial={{ scale: 0.94, opacity: 0, y: 20 }}
                   animate={{ scale: 1, opacity: 1, y: 0 }}
-                  exit={{ scale: 0.92, opacity: 0, y: 16 }}
-                  transition={{ type: 'spring', damping: 25, stiffness: 350 }}
+                  exit={{ scale: 0.96, opacity: 0, y: 12 }}
+                  transition={{ type: 'spring', damping: 28, stiffness: 220, mass: 0.9 }}
                   className="w-full max-w-lg max-h-[92vh] sm:max-h-[85vh] flex flex-col bg-[#120a16] border border-gold/40 rounded-2xl sm:rounded-[32px] overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.95)] relative my-auto"
                   onClick={e => e.stopPropagation()}
                 >

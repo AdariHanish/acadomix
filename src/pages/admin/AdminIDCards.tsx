@@ -53,13 +53,13 @@ export default function AdminIDCards() {
   };
 
   return (
-    <div>
-      <div className="flex justify-between items-end mb-8">
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-2">Student ID Cards</h1>
-          <p className="text-white/40">Manage and verify uploaded student ID cards for discounts.</p>
+          <h2 className="text-xl font-bold text-white">Student ID Cards</h2>
+          <p className="text-[13px] text-white/55">Manage and verify uploaded student ID cards for discounts.</p>
         </div>
-        <div className="bg-gold/10 text-gold px-4 py-2 rounded-xl border border-gold/20 font-bold">
+        <div className="bg-gold/10 text-gold px-4 py-2 rounded-xl border border-gold/20 text-xs sm:text-sm font-bold self-start sm:self-auto">
           Total Cards: {idCards.length}
         </div>
       </div>

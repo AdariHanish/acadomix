@@ -248,7 +248,7 @@ export default function ReviewPage() {
   });
 
   return (
-    <div className="min-h-screen vintage-classic-canvas text-white relative overflow-hidden">
+    <div className="min-h-screen vintage-classic-canvas text-white relative overflow-x-clip">
       {/* Subtle vintage grain texture */}
       <div className="absolute inset-0 vintage-grain pointer-events-none opacity-40" />
 
@@ -260,7 +260,9 @@ export default function ReviewPage() {
       {/* Header */}
       <div className="sticky top-0 z-50 glass-nav">
         <div className="container-responsive flex items-center justify-between h-14 sm:h-16">
-          <div className="w-8" /> {/* Spacer to keep logo centered if needed */}
+          <Link to="/" className="flex items-center gap-1.5 text-white/60 hover:text-white text-xs sm:text-sm transition-colors flex-shrink-0">
+            <ArrowLeft className="w-4 h-4" /> <span className="hidden sm:inline">Home</span>
+          </Link>
           <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
             <img
               src={logoSrc}
@@ -270,7 +272,7 @@ export default function ReviewPage() {
                 e.stopPropagation();
                 window.dispatchEvent(new CustomEvent('open-lightbox', { detail: { src: logoSrc, alt: 'Acadomix Logo' } }));
               }}
-              className="h-11 w-11 sm:h-13 sm:w-13 rounded-2xl object-contain cursor-pointer active:scale-95 transition-transform shadow-lg shadow-crimson/20 border border-gold/30 hover:border-gold transition-colors"
+              className="h-10 w-10 sm:h-12 sm:w-12 rounded-xl sm:rounded-2xl object-contain cursor-pointer active:scale-95 transition-transform shadow-lg shadow-crimson/20 border border-gold/30 hover:border-gold"
             />
             <Link
               to="/"
@@ -279,65 +281,65 @@ export default function ReviewPage() {
               <span className="text-xs sm:text-lg md:text-2xl font-black tracking-[0.1em] sm:tracking-[0.15em] text-gradient uppercase leading-none">
                 ACADOMIX
               </span>
-              <span className="text-[6px] sm:text-[9px] md:text-[10px] font-extrabold text-gradient tracking-[0.02em] sm:tracking-[0.05em] uppercase leading-none mt-0.5 sm:mt-1">
+              <span className="text-[7px] sm:text-[9px] md:text-[10px] font-extrabold text-gradient tracking-[0.02em] sm:tracking-[0.05em] uppercase leading-none mt-0.5 sm:mt-1">
                 {tagline}
               </span>
             </Link>
           </div>
           <div className="flex items-center gap-2">
-            <Link to="/admin" className="p-2 text-white/30 hover:text-crimson transition-colors">
+            <Link to="/admin" className="p-2 text-white/45 hover:text-crimson transition-colors">
               <Shield className="w-4 h-4" />
             </Link>
           </div>
         </div>
       </div>
 
-      <div className="container-responsive py-10 sm:py-16">
+      <div className="container-responsive py-10 sm:py-16 relative z-10">
         {/* Page Header */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12 sm:mb-16">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-10 sm:mb-14">
           <h1 className="text-section text-white mb-3">Student <span className="text-gradient">Reviews</span></h1>
-          <p className="text-sm sm:text-base text-white/35 mb-8">Real feedback from real students.</p>
+          <p className="text-sm sm:text-base text-white/60 mb-8">Real feedback from real students.</p>
           
           {/* Stats */}
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 px-6 py-4 glass-card rounded-2xl max-w-4xl mx-auto">
-            <div className="text-center">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-4 sm:gap-7 px-5 py-5 glass-card rounded-2xl max-w-4xl mx-auto">
+            <div className="text-center col-span-2 sm:col-auto">
               <p className="text-2xl sm:text-3xl font-bold text-gradient">{avg}</p>
               <div className="flex gap-0.5 justify-center mt-1">
                 <FractionalStars rating={parseFloat(avg)} size="md" />
               </div>
-              <p className="text-[10px] sm:text-xs text-white/35 mt-1">Average Rating</p>
+              <p className="text-[11px] sm:text-xs text-white/55 mt-1">Average Rating</p>
             </div>
             
             <div className="hidden sm:block w-px h-10 bg-white/10" />
             
             <div className="text-center">
               <p className="text-2xl sm:text-3xl font-bold text-gradient">{totalStudents}</p>
-              <p className="text-[10px] sm:text-xs text-white/25 mt-1">Happy Students</p>
+              <p className="text-[11px] sm:text-xs text-white/55 mt-1">Happy Students</p>
             </div>
 
             <div className="hidden sm:block w-px h-10 bg-white/10" />
             
             <div className="text-center">
               <p className="text-2xl sm:text-3xl font-bold text-gradient">{noOfProjects}</p>
-              <p className="text-[10px] sm:text-xs text-white/25 mt-1">Projects Delivered</p>
+              <p className="text-[11px] sm:text-xs text-white/55 mt-1">Projects Delivered</p>
             </div>
 
             <div className="hidden sm:block w-px h-10 bg-white/10" />
             
             <div className="text-center">
               <p className="text-2xl sm:text-3xl font-bold text-gradient">{totalTeams} Team{totalTeams === 1 ? '' : 's'}</p>
-              <p className="text-[10px] sm:text-xs text-white/25 mt-1">{teamMembersCount} total members from {totalTeams} team{totalTeams === 1 ? '' : 's'}</p>
+              <p className="text-[11px] sm:text-xs text-white/55 mt-1">{teamMembersCount} total members from {totalTeams} team{totalTeams === 1 ? '' : 's'}</p>
             </div>
 
             <div className="hidden sm:block w-px h-10 bg-white/10" />
             
             <div className="text-center">
               <p className="text-2xl sm:text-3xl font-bold text-gradient">{individualMembersCount}</p>
-              <p className="text-[10px] sm:text-xs text-white/25 mt-1">Individuals</p>
+              <p className="text-[11px] sm:text-xs text-white/55 mt-1">Individuals</p>
             </div>
           </div>
 
-          <div className="mt-4 sm:mt-6 flex flex-col items-center justify-center gap-4 max-w-4xl mx-auto px-6">
+          <div className="mt-4 sm:mt-6 flex flex-col items-center justify-center gap-4 max-w-4xl mx-auto">
             <div className="flex flex-col sm:flex-row items-stretch justify-center gap-4 w-full">
               <Link to="/" className="flex-1 glass-card rounded-2xl p-4 sm:p-5 text-center hover:scale-[1.02] transition-transform cursor-pointer flex flex-col items-center justify-center gap-2">
                 <ArrowLeft className="w-5 h-5 sm:w-6 sm:h-6 text-white/50 mb-1" />
@@ -506,9 +508,9 @@ export default function ReviewPage() {
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
                   {sortedReviews.map((r, i) => (
-                  <motion.div key={r.id} initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i * 0.03, 0.3), duration: 0.2 , ease: "easeOut" }}
+                  <motion.div key={r.id} initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i * 0.03, 0.25), duration: 0.35, ease: "easeOut" }}
                     onClick={() => setSelectedReview(r)}
-                    className="glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-6 flex flex-col group cursor-pointer active:scale-[0.98] transition-all">
+                    className="glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-6 flex flex-col h-full group cursor-pointer active:scale-[0.98] transition-all">
                     <Quote className="w-8 h-8 text-crimson/50 mb-3 group-hover:text-gold transition-colors" />
                     <p className="text-sm sm:text-base text-white/75 leading-relaxed mb-4 flex-1 italic line-clamp-4">"{r.experience}"</p>
                     {r.pricing_review && <p className="text-xs text-gold/80 mb-3 font-medium">💰 {r.pricing_review}</p>}
@@ -531,7 +533,7 @@ export default function ReviewPage() {
                       </span>
                     </div>
                   
-                    <div className="flex items-center gap-3 pt-4 border-t border-white/10">
+                    <div className="flex items-center gap-3 pt-4 border-t border-white/10 mt-auto">
                       <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-crimson to-gold flex items-center justify-center text-white text-[10px] sm:text-xs font-bold flex-shrink-0 shadow-md">
                         {r.student_name.split(' ').map(n => n[0]).join('').slice(0, 2)}
                       </div>
@@ -540,10 +542,10 @@ export default function ReviewPage() {
                         {r.team_members && (
                           <p className="text-[10px] text-crimson/70 font-bold uppercase tracking-wider truncate">+ {r.team_members.split(',').length} more members</p>
                         )}
-                        <p className="text-[10px] sm:text-xs text-white/45 flex items-center gap-1"><GraduationCap className="w-3 h-3" /> {r.year_of_study} · {r.college_name}</p>
+                        <p className="text-[10px] sm:text-xs text-white/55 flex items-center gap-1"><GraduationCap className="w-3 h-3 flex-shrink-0" /> <span className="truncate">{r.year_of_study} · {r.college_name}</span></p>
                       </div>
                     </div>
-                    <p className="mt-2 text-[10px] text-white/30">Project: {r.project_name}</p>
+                    <p className="mt-2 text-[10px] text-white/50 truncate">Project: {r.project_name}</p>
                   </motion.div>
                 ))}
               </div>
@@ -565,15 +567,15 @@ export default function ReviewPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.35, ease: 'easeOut' }}
               className="fixed inset-0 z-[150] bg-black/90 backdrop-blur-xl p-3 sm:p-6 flex items-center justify-center overflow-hidden"
               onClick={() => setSelectedReview(null)}
             >
               <motion.div
-                initial={{ scale: 0.92, opacity: 0, y: 16 }}
+                initial={{ scale: 0.94, opacity: 0, y: 20 }}
                 animate={{ scale: 1, opacity: 1, y: 0 }}
-                exit={{ scale: 0.92, opacity: 0, y: 16 }}
-                transition={{ type: 'spring', damping: 25, stiffness: 350 }}
+                exit={{ scale: 0.96, opacity: 0, y: 12 }}
+                transition={{ type: 'spring', damping: 28, stiffness: 220, mass: 0.9 }}
                 className="w-full max-w-lg max-h-[92vh] sm:max-h-[85vh] flex flex-col bg-[#120a16] border border-gold/40 rounded-2xl sm:rounded-[32px] overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.95)] relative my-auto"
                 onClick={e => e.stopPropagation()}
               >
@@ -696,10 +698,10 @@ export default function ReviewPage() {
       {/* Bottom Payment CTA Banner */}
       <div className="container-responsive pb-12 pt-4">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.1 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="glass-card rounded-3xl p-6 sm:p-10 text-center border-gold/20"
         >
           <p className="text-xs sm:text-sm text-gold/70 uppercase tracking-widest font-bold mb-2">Ready to get started?</p>

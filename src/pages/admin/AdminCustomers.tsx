@@ -163,7 +163,7 @@ export default function AdminCustomers() {
         </div>
         
         {/* Gender Filter Tabs + Download */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="flex gap-1 p-1 bg-white/[0.03] rounded-lg border border-border">
             {(['All', 'Male', 'Female'] as const).map(g => (
               <button key={g} onClick={() => setGenderFilter(g)}
@@ -192,9 +192,9 @@ export default function AdminCustomers() {
         ].map((item, idx) => (
           <div key={idx} className="p-4 rounded-2xl glass-card relative overflow-hidden">
             <div className="absolute top-0 right-0 w-24 h-24 bg-white/[0.01] rounded-full blur-2xl" />
-            <p className="text-[11px] text-white/20 uppercase font-medium">{item.label}</p>
+            <p className="text-[11px] text-white/55 uppercase font-medium">{item.label}</p>
             <p className={`text-xl sm:text-2xl font-black mt-1 ${item.color}`}>{item.value}</p>
-            <p className="text-[10px] text-white/30 mt-1">{item.desc}</p>
+            <p className="text-[10px] text-white/50 mt-1">{item.desc}</p>
           </div>
         ))}
       </div>
@@ -242,7 +242,7 @@ export default function AdminCustomers() {
                         {c.gender}
                       </span>
                     </div>
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-white/30 mt-1">
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-white/55 mt-1">
                       <span className="flex items-center gap-1"><Phone className="w-3.5 h-3.5" /> {c.phone}</span>
                       <span className="flex items-center gap-1"><Mail className="w-3.5 h-3.5" /> {c.email}</span>
                     </div>
@@ -250,25 +250,25 @@ export default function AdminCustomers() {
                 </div>
 
                 {/* Projects Accomplished */}
-                <div className="flex-1 max-w-md bg-black/35 rounded-xl border border-white/[0.03] p-3 text-[12px] space-y-1.5">
-                  <p className="text-[10px] text-white/20 uppercase tracking-wider font-bold">Acquired Projects ({c.projects.length})</p>
-                  <div className="divide-y divide-white/[0.04] max-h-[85px] overflow-y-auto no-scrollbar">
+                <div className="flex-1 max-w-md bg-black/35 rounded-xl border border-white/[0.06] p-3 text-[12px] space-y-1.5">
+                  <p className="text-[10px] text-white/50 uppercase tracking-wider font-bold">Acquired Projects ({c.projects.length})</p>
+                  <div className="divide-y divide-white/[0.05] max-h-[85px] overflow-y-auto custom-scrollbar pr-1">
                     {c.projects.map((proj, pIdx) => (
                       <div key={pIdx} className="flex justify-between py-1 first:pt-0 last:pb-0 gap-3">
-                        <span className="text-white/60 truncate font-medium flex items-center gap-1">
-                          <FileText className="w-3 h-3 text-gold/60" /> {proj.name}
+                        <span className="text-white/75 truncate font-medium flex items-center gap-1">
+                          <FileText className="w-3 h-3 text-gold/70 flex-shrink-0" /> <span className="truncate">{proj.name}</span>
                         </span>
-                        <span className="text-white/30 flex-shrink-0">{proj.date}</span>
+                        <span className="text-white/50 flex-shrink-0">{proj.date}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 {/* Total Stats summary */}
-                <div className="text-left md:text-right flex-shrink-0 border-t md:border-t-0 pt-3 md:pt-0 border-white/5">
-                  <p className="text-[10px] text-white/20 uppercase font-medium">Accumulated Spend</p>
+                <div className="text-left md:text-right flex-shrink-0 border-t md:border-t-0 pt-3 md:pt-0 border-white/10">
+                  <p className="text-[10px] text-white/50 uppercase font-medium">Accumulated Spend</p>
                   <p className="text-lg font-black text-green-400 mt-0.5">₹{c.totalSpent.toLocaleString()}</p>
-                  <span className="inline-flex items-center gap-1 text-[10px] text-white/30 mt-0.5">
+                  <span className="inline-flex items-center gap-1 text-[10px] text-white/55 mt-0.5">
                     <ShieldCheck className="w-3 h-3 text-green-400" /> Active Student
                   </span>
                 </div>

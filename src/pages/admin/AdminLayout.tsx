@@ -112,23 +112,23 @@ export default function AdminLayout() {
       {sidebarOpen && <div className="fixed inset-0 bg-black/60 z-40 lg:hidden" onClick={() => setSidebarOpen(false)} />}
 
       {/* Main */}
-      <div className="flex-1 lg:ml-56">
+      <div className="flex-1 min-w-0 lg:ml-56">
         <header className="sticky top-0 z-30 glass-nav">
           <div className="flex items-center justify-between px-4 sm:px-5 h-12 sm:h-14">
-            <button onClick={() => setSidebarOpen(!sidebarOpen)} className="lg:hidden p-1.5 text-white/40 active:text-white">
+            <button onClick={() => setSidebarOpen(!sidebarOpen)} className="lg:hidden p-1.5 text-white/60 active:text-white">
               {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
-            <p className="text-[13px] sm:text-sm font-medium text-white/70">
+            <p className="text-[13px] sm:text-sm font-medium text-white/80">
               {navItems.find(i => i.path === location.pathname)?.label || 'Admin'}
             </p>
-            <Link to="/" onClick={handleExternalNav} className="text-[11px] sm:text-[12px] text-white/25 hover:text-white/50 active:text-crimson transition-colors">
+            <Link to="/" onClick={handleExternalNav} className="text-[11px] sm:text-[12px] text-white/50 hover:text-white active:text-crimson transition-colors">
               View Site →
             </Link>
           </div>
         </header>
 
         <main className="p-4 sm:p-5 lg:p-7">
-          <motion.div key={location.pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.15 , ease: "easeOut" }}>
+          <motion.div key={location.pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: "easeOut" }}>
             <Outlet />
           </motion.div>
         </main>

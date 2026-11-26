@@ -32,7 +32,7 @@ export default function ImageLightbox({ src, alt = 'Image', onClose }: Props) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: 0.35, ease: 'easeOut' }}
           className="fixed inset-0 z-[300] bg-black/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
           onClick={e => { if (e.target === e.currentTarget) onClose(); }}
         >
@@ -47,10 +47,10 @@ export default function ImageLightbox({ src, alt = 'Image', onClose }: Props) {
 
           {/* Centered Image */}
           <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
+            initial={{ scale: 0.92, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.9, opacity: 0 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 320 }}
+            exit={{ scale: 0.95, opacity: 0 }}
+            transition={{ type: 'spring', damping: 28, stiffness: 220, mass: 0.9 }}
             className="relative max-w-full max-h-full flex flex-col items-center justify-center"
             onClick={e => e.stopPropagation()}
           >

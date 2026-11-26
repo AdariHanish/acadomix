@@ -86,8 +86,8 @@ export default function AdminPayments() {
                     <p className="text-[14px] font-medium text-white">{p.student_name}</p>
                     <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium ${b.cls}`}>{b.icon} {p.status}</span>
                   </div>
-                  <p className="text-[12px] text-white/30 mb-1">{p.project_name}</p>
-                  <div className="flex flex-wrap gap-3 text-[11px] text-white/20">
+                  <p className="text-[12px] text-white/60 mb-1">{p.project_name}</p>
+                  <div className="flex flex-wrap gap-3 text-[11px] text-white/50">
                     <span className="flex items-center gap-1"><Phone className="w-3 h-3" /> {p.phone}</span>
                     <span className="flex items-center gap-1"><Mail className="w-3 h-3" /> {p.email}</span>
                   </div>
@@ -95,10 +95,10 @@ export default function AdminPayments() {
                 <div className="flex items-center gap-3">
                   <div className="text-right">
                     <p className="text-lg font-bold text-white">₹{p.amount.toLocaleString()}</p>
-                    <p className="text-[10px] text-white/15">{new Date(p.created_at).toLocaleDateString()}</p>
+                    <p className="text-[10px] text-white/45">{new Date(p.created_at).toLocaleDateString()}</p>
                   </div>
                   <div className="flex gap-1">
-                    <button onClick={() => setSelected(p)} className="p-2 rounded-lg bg-white/[0.03] text-white/25 hover:text-white hover:bg-white/[0.08] transition-all"><Eye className="w-4 h-4" /></button>
+                    <button onClick={() => setSelected(p)} className="p-2 rounded-lg bg-white/[0.04] text-white/55 hover:text-white hover:bg-white/[0.08] transition-all"><Eye className="w-4 h-4" /></button>
                     {p.status === 'pending' && <>
                       <button onClick={() => verify(p.id)} className="p-2 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 transition-all"><Check className="w-4 h-4" /></button>
                       <button onClick={() => reject(p.id)} className="p-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-all"><X className="w-4 h-4" /></button>
@@ -120,15 +120,15 @@ export default function AdminPayments() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.35, ease: 'easeOut' }}
               className="fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center z-[150] p-3 sm:p-4 overflow-y-auto"
               onClick={() => setSelected(null)}
             >
               <motion.div
-                initial={{ opacity: 0, scale: 0.94, y: 16 }}
+                initial={{ opacity: 0, scale: 0.94, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.94, y: 16 }}
-                transition={{ type: 'spring', damping: 25, stiffness: 350 }}
+                exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                transition={{ type: 'spring', damping: 28, stiffness: 220, mass: 0.9 }}
                 className="glass-card rounded-2xl p-5 sm:p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar my-auto border border-white/10"
                 onClick={e => e.stopPropagation()}
               >

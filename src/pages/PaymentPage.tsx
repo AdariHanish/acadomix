@@ -109,10 +109,10 @@ export default function PaymentPage() {
 
   const copyText = (text: string, label: string) => { navigator.clipboard.writeText(text); setCopied(label); setTimeout(() => setCopied(null), 2000); };
   const inputCls = "w-full px-4 py-3 sm:py-3.5 glass-input rounded-xl text-white text-sm sm:text-base placeholder-white/25 focus:outline-none";
-  const labelCls = "block text-[10px] sm:text-xs text-white/30 mb-1.5 uppercase tracking-wider font-medium";
+  const labelCls = "block text-[10px] sm:text-xs text-white/55 mb-1.5 uppercase tracking-wider font-medium";
 
   return (
-    <div className="min-h-screen vintage-classic-canvas text-white relative overflow-hidden">
+    <div className="min-h-screen vintage-classic-canvas text-white relative overflow-x-clip">
       {/* Subtle vintage grain texture */}
       <div className="absolute inset-0 vintage-grain pointer-events-none opacity-40" />
 
@@ -124,7 +124,7 @@ export default function PaymentPage() {
       {/* Header */}
       <div className="sticky top-0 z-50 glass-nav">
         <div className="container-responsive flex items-center justify-between h-14 sm:h-16">
-          <Link to="/" className="flex items-center gap-2 text-white/50 hover:text-white text-sm transition-colors flex-shrink-0">
+          <Link to="/" className="flex items-center gap-2 text-white/60 hover:text-white text-sm transition-colors flex-shrink-0">
             <ArrowLeft className="w-4 h-4" /> <span className="hidden sm:inline">Home</span>
           </Link>
           <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
@@ -136,7 +136,7 @@ export default function PaymentPage() {
                 e.stopPropagation();
                 window.dispatchEvent(new CustomEvent('open-lightbox', { detail: { src: logoSrc, alt: 'Acadomix Logo' } }));
               }}
-              className="h-11 w-11 sm:h-13 sm:w-13 rounded-2xl object-contain cursor-pointer active:scale-95 transition-transform shadow-lg shadow-crimson/20 border border-gold/30 hover:border-gold transition-colors"
+              className="h-10 w-10 sm:h-12 sm:w-12 rounded-xl sm:rounded-2xl object-contain cursor-pointer active:scale-95 transition-transform shadow-lg shadow-crimson/20 border border-gold/30 hover:border-gold"
             />
             <Link
               to="/"
@@ -145,22 +145,22 @@ export default function PaymentPage() {
               <span className="text-xs sm:text-lg md:text-2xl font-black tracking-[0.1em] sm:tracking-[0.15em] text-gradient uppercase leading-none">
                 ACADOMIX
               </span>
-              <span className="text-[6px] sm:text-[9px] md:text-[10px] font-extrabold text-gradient tracking-[0.02em] sm:tracking-[0.05em] uppercase leading-none mt-0.5 sm:mt-1">
+              <span className="text-[7px] sm:text-[9px] md:text-[10px] font-extrabold text-gradient tracking-[0.02em] sm:tracking-[0.05em] uppercase leading-none mt-0.5 sm:mt-1">
                 {tagline}
               </span>
             </Link>
           </div>
-          <Link to="/admin" className="p-2 text-white/30 hover:text-crimson transition-colors">
+          <Link to="/admin" className="p-2 text-white/45 hover:text-crimson transition-colors">
             <Shield className="w-4 h-4" />
           </Link>
         </div>
       </div>
 
-      <div className="container-responsive py-10 sm:py-16 max-w-5xl">
+      <div className="container-responsive py-10 sm:py-16 max-w-5xl relative z-10">
         {/* Header */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12 sm:mb-16">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-10 sm:mb-14">
           <h1 className="text-section text-white mb-3">Secure <span className="text-gradient">Payment</span></h1>
-          <p className="text-sm sm:text-base text-white/35">Pay via UPI and upload your screenshot for instant confirmation.</p>
+          <p className="text-sm sm:text-base text-white/60">Pay via UPI and upload your screenshot for instant confirmation.</p>
         </motion.div>
 
         {/* Success */}

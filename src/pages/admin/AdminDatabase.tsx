@@ -331,7 +331,7 @@ export default function AdminDatabase() {
         </div>
 
         {/* Main Content */}
-        <div className="lg:col-span-4 space-y-5">
+        <div className="lg:col-span-4 min-w-0 space-y-5">
           {activeTable && (
             <>
               <div className="flex items-center justify-between flex-wrap gap-3">
@@ -364,7 +364,7 @@ export default function AdminDatabase() {
 
               {/* Table Data */}
               <div className="glass-card rounded-2xl overflow-hidden">
-                <div className="overflow-x-auto" style={{ maxHeight: '65vh' }}>
+                <div className="overflow-auto custom-scrollbar" style={{ maxHeight: '65vh' }}>
                   {dataLoading ? (
                     <div className="flex items-center justify-center py-20"><span className="animate-spin w-6 h-6 border-2 border-gold/20 border-t-gold rounded-full" /></div>
                   ) : tableData.length === 0 ? (
@@ -399,7 +399,7 @@ export default function AdminDatabase() {
                                   <button onClick={() => setDeleteId(null)} className="px-2.5 py-1 bg-white/10 text-white/50 text-[10px] font-bold rounded-lg">No</button>
                                 </span>
                               ) : (
-                                <span className="flex items-center gap-1 justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span className="flex items-center gap-1 justify-center opacity-80 sm:opacity-40 sm:group-hover:opacity-100 transition-opacity">
                                   <button onClick={() => openEditModal(row)} className="p-1.5 text-white/30 hover:text-blue-400 hover:bg-blue-500/10 rounded-lg transition-all" title="Edit">
                                     <Pencil className="w-3.5 h-3.5" />
                                   </button>

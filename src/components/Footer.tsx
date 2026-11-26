@@ -6,6 +6,15 @@ import { SiteSettings } from '../types';
 import LazyImage from './LazyImage';
 
 export default function Footer() {
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 350);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const scrollTo = (id: string) => { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); };
   
   const handleFooterLinkClick = (item: any, categoryTitle: string) => {
@@ -107,17 +116,17 @@ export default function Footer() {
                 <span className="text-[7px] sm:text-[9px] font-extrabold text-gradient tracking-[0.05em] uppercase mt-1.5 leading-none">{tagline}</span>
               </div>
             </Link>
-            <p className="text-[10px] sm:text-sm text-white/25 leading-relaxed max-w-xs mb-4">
+            <p className="text-[11px] sm:text-sm text-white/55 leading-relaxed max-w-xs mb-4">
               Your trusted partner for academic projects. Student-friendly prices, expert delivery.
             </p>
-            <div className="space-y-1.5 text-[10px] sm:text-sm">
-              <a href={`tel:${callNumber}`} className="flex items-center gap-2 text-white/25 hover:text-gold active:text-crimson transition-colors">
+            <div className="space-y-1.5 text-[11px] sm:text-sm">
+              <a href={`tel:${callNumber}`} className="flex items-center gap-2 text-white/55 hover:text-gold active:text-crimson transition-colors">
                 <Phone className="w-3 h-3 flex-shrink-0" /> {callNumber}
               </a>
-              <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=acadomix@gmail.com&su=${encodeURIComponent('Project Collaboration')}&body=${encodeURIComponent("Hi! Acadomix, I'm interested in discussing a project collaboration with you.")}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-white/25 hover:text-gold active:text-crimson transition-colors">
+              <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=acadomix@gmail.com&su=${encodeURIComponent('Project Collaboration')}&body=${encodeURIComponent("Hi! Acadomix, I'm interested in discussing a project collaboration with you.")}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-white/55 hover:text-gold active:text-crimson transition-colors">
                 <Mail className="w-3 h-3 flex-shrink-0" /> acadomix@gmail.com
               </a>
-              <a href={locationLink} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2 text-white/25 hover:text-gold active:text-crimson transition-colors">
+              <a href={locationLink} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2 text-white/55 hover:text-gold active:text-crimson transition-colors">
                 <MapPin className="w-3 h-3 flex-shrink-0 mt-0.5" /> {locationText}
               </a>
             </div>
@@ -125,18 +134,18 @@ export default function Footer() {
 
           {Object.entries(footerLinks).map(([title, items]) => (
             <div key={title}>
-              <h4 className="text-[10px] sm:text-xs font-bold text-gold/50 mb-3 sm:mb-4 uppercase tracking-wider">{title}</h4>
+              <h4 className="text-[10px] sm:text-xs font-bold text-gold/75 mb-3 sm:mb-4 uppercase tracking-wider">{title}</h4>
               <ul className="space-y-1.5 sm:space-y-2">
                 {items.map((item: any, i: number) => (
                   <li key={i}>
                     {item.isRoute ? (
-                      <Link to={item.href} className="text-[10px] sm:text-sm text-white/25 hover:text-white active:text-gold transition-colors flex items-center gap-1">
+                      <Link to={item.href} className="text-[11px] sm:text-sm text-white/55 hover:text-white active:text-gold transition-colors flex items-center gap-1">
                         {item.name === 'Admin' && <Shield className="w-3 h-3" />}{item.name}
                       </Link>
                     ) : item.external ? (
-                      <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-[10px] sm:text-sm text-white/25 hover:text-white active:text-gold transition-colors">{item.name}</a>
+                      <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-[11px] sm:text-sm text-white/55 hover:text-white active:text-gold transition-colors">{item.name}</a>
                     ) : (
-                      <button onClick={() => handleFooterLinkClick(item, title)} className="text-[10px] sm:text-sm text-white/25 hover:text-white active:text-gold transition-colors text-left">{item.name}</button>
+                      <button onClick={() => handleFooterLinkClick(item, title)} className="text-[11px] sm:text-sm text-white/55 hover:text-white active:text-gold transition-colors text-left">{item.name}</button>
                     )}
                   </li>
                 ))}
@@ -147,21 +156,26 @@ export default function Footer() {
 
         <div className="gold-divider mb-5" />
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-[9px] sm:text-xs text-white/15 flex items-center gap-1">
+          <p className="text-[10px] sm:text-xs text-white/40 flex items-center gap-1">
             © {new Date().getFullYear()} Acadomix. Made with <Heart className="w-2.5 h-2.5 text-crimson fill-crimson" /> for students.
           </p>
           <div className="flex items-center gap-2">
-            <a href={`https://wa.me/${waNumber}?text=${encodeURIComponent('Hi! Acadomix, I’m interested in discussing a project collaboration with you.')}`} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full glass flex items-center justify-center text-white/25 hover:text-green-400 active:bg-green-500/10 transition-all text-xs">💬</a>
-            <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=acadomix@gmail.com&su=${encodeURIComponent('Project Collaboration')}&body=${encodeURIComponent("Hi! Acadomix, I'm interested in discussing a project collaboration with you.")}`} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full glass flex items-center justify-center text-white/25 hover:text-gold active:bg-gold/10 transition-all"><Mail className="w-3.5 h-3.5" /></a>
-            <Link to="/admin" onClick={() => AdminAuth.logout()} className="w-8 h-8 rounded-full glass flex items-center justify-center text-white/25 hover:text-crimson active:bg-crimson/10 transition-all"><Shield className="w-3.5 h-3.5" /></Link>
+            <a href={`https://wa.me/${waNumber}?text=${encodeURIComponent('Hi! Acadomix, I’m interested in discussing a project collaboration with you.')}`} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full glass flex items-center justify-center text-white/55 hover:text-green-400 active:bg-green-500/10 transition-all text-xs">💬</a>
+            <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=acadomix@gmail.com&su=${encodeURIComponent('Project Collaboration')}&body=${encodeURIComponent("Hi! Acadomix, I'm interested in discussing a project collaboration with you.")}`} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full glass flex items-center justify-center text-white/55 hover:text-gold active:bg-gold/10 transition-all"><Mail className="w-3.5 h-3.5" /></a>
+            <Link to="/admin" onClick={() => AdminAuth.logout()} className="w-8 h-8 rounded-full glass flex items-center justify-center text-white/55 hover:text-crimson active:bg-crimson/10 transition-all"><Shield className="w-3.5 h-3.5" /></Link>
           </div>
         </div>
       </div>
 
-      <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className="fixed bottom-[68px] sm:bottom-[84px] right-3 sm:right-5 z-40 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-crimson to-gold-dark text-white flex items-center justify-center shadow-lg shadow-crimson/20 btn-glow active:scale-90 transition-transform">
-        <ArrowUp className="w-4 h-4" />
-      </button>
+      {showScrollTop && (
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Scroll to top"
+          className="fixed bottom-[76px] sm:bottom-[92px] right-[18px] sm:right-[28px] z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-crimson to-gold-dark text-white flex items-center justify-center shadow-lg shadow-crimson/25 btn-glow active:scale-90 transition-all duration-300"
+        >
+          <ArrowUp className="w-4 h-4 sm:w-5 sm:h-5" />
+        </button>
+      )}
     </footer>
   );
 }

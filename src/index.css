@@ -32,59 +32,40 @@ label,
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='12' fill='rgba(220,20,60,0.5)' stroke='%23d4a853' stroke-width='2'/%3E%3C/svg%3E") 14 14, pointer;
 }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-tap-highlight-color: transparent;
-  text-rendering: optimizeLegibility;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', sans-serif;
+    background: #000;
+    min-height: 100vh;
+    color: #ffffff;
+    overflow-x: clip;
+    line-height: 1.6;
+  }
+
+  section {
+    padding-top: clamp(2.5rem, 5vw, 4.5rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
 }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', sans-serif;
-  background: #000;
-  min-height: 100vh;
-  color: #ffffff;
-  overflow-x: hidden;
-  line-height: 1.6;
-  -webkit-overflow-scrolling: touch;
-}
-
-/* Butter-smooth liquid transitions and GPU acceleration */
+/* Smooth transition timing for controls */
 button,
 a,
 input,
 select,
 textarea,
-.glass-card,
 .btn-glow,
-.glass-pill-solid,
 .btn-payment-luxury {
-  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
-  will-change: transform, opacity;
-  transform: translateZ(0);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-
-/* Instant 60-120 FPS paint: skips rendering off-screen sections until user scrolls near */
-section:not(#home) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 600px;
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(220, 20, 60, 0.4), rgba(212, 168, 83, 0.4));
-  border-radius: 100px;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 ::selection {
@@ -100,34 +81,83 @@ section:not(#home) {
 /* ===== GLASS EFFECTS ===== */
 /* Compact Glass Element (Badges, Chips, Small Icons) */
 .glass {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
-  backdrop-filter: blur(18px) saturate(190%);
-  -webkit-backdrop-filter: blur(18px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  transition: all 0.25s ease;
+  background:
+    linear-gradient(135deg,
+      rgba(220, 20, 60, 0.14) 0%,
+      rgba(220, 20, 60, 0.08) 35%,
+      rgba(180, 90, 60, 0.06) 50%,
+      rgba(212, 168, 83, 0.08) 65%,
+      rgba(212, 168, 83, 0.14) 100%
+    ),
+    linear-gradient(180deg, rgba(16, 12, 20, 0.22) 0%, rgba(12, 8, 14, 0.28) 100%);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.35),
+    -2px -2px 10px rgba(220, 20, 60, 0.10),
+    2px 2px 12px rgba(212, 168, 83, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .glass:hover {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.04) 100%);
+  background:
+    linear-gradient(135deg,
+      rgba(220, 20, 60, 0.20) 0%,
+      rgba(220, 20, 60, 0.12) 35%,
+      rgba(180, 90, 60, 0.08) 50%,
+      rgba(212, 168, 83, 0.12) 65%,
+      rgba(212, 168, 83, 0.20) 100%
+    ),
+    linear-gradient(180deg, rgba(20, 14, 24, 0.28) 0%, rgba(14, 10, 16, 0.32) 100%);
   border-color: rgba(212, 168, 83, 0.35);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(212, 168, 83, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  box-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.45),
+    -3px -3px 14px rgba(220, 20, 60, 0.18),
+    3px 3px 16px rgba(212, 168, 83, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30);
 }
 
-/* ===== LUXURY HIGH-END GLASS CARD SYSTEM ===== */
+/* ===== LUXURY TRANSLUCENT GLASS CARD (SOFT DIAGONAL BLEND: CRIMSON ↔ GOLD) ===== */
 .glass-card {
   position: relative;
-  background: linear-gradient(145deg, rgba(22, 14, 28, 0.78) 0%, rgba(13, 9, 17, 0.88) 50%, rgba(20, 11, 24, 0.82) 100%);
-  backdrop-filter: blur(24px) saturate(200%) brightness(1.03);
-  -webkit-backdrop-filter: blur(24px) saturate(200%) brightness(1.03);
-  border: 1px solid rgba(212, 168, 83, 0.20);
+  /*
+    Pure Translucent Glass with Soft Diagonal Blend:
+    - NO hard line or visible seam — crimson and gold melt into each other
+    - Layer 1: Wide soft diagonal color blend (crimson top-left → mixed middle → gold bottom-right)
+    - Layer 2: Ambient radial glow accents (crimson corner, gold corner)
+    - Layer 3: Translucent frosted glass base (~25% tint, fully see-through)
+  */
+  background:
+    /* Layer 1: Soft diagonal blend — crimson fades smoothly into gold across a wide band */
+    linear-gradient(135deg,
+      rgba(220, 20, 60, 0.22) 0%,
+      rgba(220, 20, 60, 0.16) 25%,
+      rgba(200, 80, 65, 0.10) 40%,
+      rgba(216, 130, 70, 0.08) 50%,
+      rgba(212, 168, 83, 0.10) 60%,
+      rgba(212, 168, 83, 0.16) 75%,
+      rgba(212, 168, 83, 0.22) 100%
+    ),
+    /* Layer 2: Ambient glow accents (crimson top-left, gold bottom-right) */
+    radial-gradient(ellipse 65% 55% at 15% 15%, rgba(220, 20, 60, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 65% 55% at 85% 85%, rgba(212, 168, 83, 0.16) 0%, transparent 70%),
+    /* Layer 3: Translucent frosted glass base */
+    linear-gradient(180deg,
+      rgba(18, 12, 22, 0.24) 0%,
+      rgba(12, 8, 16, 0.30) 100%
+    );
+  backdrop-filter: blur(12px) saturate(170%) brightness(1.04);
+  -webkit-backdrop-filter: blur(12px) saturate(170%) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
-    0 14px 40px -6px rgba(0, 0, 0, 0.80),
-    0 4px 16px -2px rgba(220, 20, 60, 0.08),
-    0 0 20px -2px rgba(212, 168, 83, 0.06),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
-    inset 0 0 24px 0 rgba(212, 168, 83, 0.03);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    0 12px 36px -4px rgba(0, 0, 0, 0.50),
+    -4px -4px 22px -2px rgba(220, 20, 60, 0.16),
+    4px 4px 26px -2px rgba(212, 168, 83, 0.16),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 1px 0 rgba(212, 168, 83, 0.20);
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 /* Glass Specular Top Highlight Hairline */
@@ -138,53 +168,92 @@ section:not(#home) {
   left: 0;
   right: 0;
   height: 1.5px;
-  background: linear-gradient(90deg, transparent 5%, rgba(255, 255, 255, 0.35) 25%, rgba(212, 168, 83, 0.6) 50%, rgba(220, 20, 60, 0.4) 75%, transparent 95%);
+  background: linear-gradient(90deg,
+    transparent 2%,
+    rgba(220, 20, 60, 0.5) 20%,
+    rgba(255, 255, 255, 0.55) 48%,
+    rgba(212, 168, 83, 0.55) 75%,
+    transparent 98%
+  );
   border-top-left-radius: inherit;
   border-top-right-radius: inherit;
   pointer-events: none;
   z-index: 2;
-  transition: opacity 0.35s ease, background 0.35s ease;
+  transition: opacity 0.5s ease, background 0.5s ease;
   opacity: 0.75;
 }
 
-/* Hover elevation, rich border illumination, and dual-accent ambient halo */
+/* Hover: blend intensifies, glass lifts smoothly */
 .glass-card:hover {
-  background: linear-gradient(145deg, rgba(32, 18, 40, 0.88) 0%, rgba(18, 12, 24, 0.95) 50%, rgba(28, 15, 34, 0.92) 100%);
-  border-color: rgba(212, 168, 83, 0.48);
+  background:
+    linear-gradient(135deg,
+      rgba(220, 20, 60, 0.30) 0%,
+      rgba(220, 20, 60, 0.22) 25%,
+      rgba(200, 80, 65, 0.14) 40%,
+      rgba(216, 130, 70, 0.12) 50%,
+      rgba(212, 168, 83, 0.14) 60%,
+      rgba(212, 168, 83, 0.22) 75%,
+      rgba(212, 168, 83, 0.30) 100%
+    ),
+    radial-gradient(ellipse 70% 60% at 15% 15%, rgba(220, 20, 60, 0.24) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 60% at 85% 85%, rgba(212, 168, 83, 0.24) 0%, transparent 70%),
+    linear-gradient(180deg,
+      rgba(22, 14, 26, 0.30) 0%,
+      rgba(14, 10, 18, 0.36) 100%
+    );
+  border-color: rgba(255, 255, 255, 0.26);
   box-shadow:
-    0 24px 60px -8px rgba(0, 0, 0, 0.90),
-    0 0 35px 2px rgba(212, 168, 83, 0.22),
-    0 0 52px 6px rgba(220, 20, 60, 0.16),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.35),
-    inset 0 0 30px 0 rgba(212, 168, 83, 0.08);
+    0 22px 56px -6px rgba(0, 0, 0, 0.65),
+    -6px -6px 30px 0 rgba(220, 20, 60, 0.28),
+    6px 6px 34px 0 rgba(212, 168, 83, 0.28),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.40),
+    inset 0 -1px 2px 0 rgba(212, 168, 83, 0.28);
 }
 
 .glass-card:hover::before {
   opacity: 1;
-  background: linear-gradient(90deg, transparent 2%, rgba(255, 255, 255, 0.6) 20%, rgba(212, 168, 83, 0.9) 50%, rgba(220, 20, 60, 0.65) 80%, transparent 98%);
+  background: linear-gradient(90deg,
+    transparent 1%,
+    rgba(220, 20, 60, 0.7) 20%,
+    rgba(255, 255, 255, 0.85) 48%,
+    rgba(212, 168, 83, 0.85) 75%,
+    transparent 99%
+  );
 }
 
-/* Solid Glassmorphic Pill — completely opaque backdrop so background never bleeds through */
+/* Translucent Glass Pill with Soft Diagonal Blend */
 .glass-pill-solid {
-  background: linear-gradient(135deg, rgba(20, 16, 24, 0.98) 0%, rgba(12, 12, 16, 0.99) 50%, rgba(22, 14, 18, 0.98) 100%) !important;
-  backdrop-filter: blur(24px) saturate(200%);
-  -webkit-backdrop-filter: blur(24px) saturate(200%);
-  border: 1.5px solid rgba(212, 168, 83, 0.4) !important;
+  background:
+    linear-gradient(135deg,
+      rgba(220, 20, 60, 0.24) 0%,
+      rgba(220, 20, 60, 0.14) 30%,
+      rgba(200, 80, 65, 0.08) 50%,
+      rgba(212, 168, 83, 0.14) 70%,
+      rgba(212, 168, 83, 0.24) 100%
+    ),
+    linear-gradient(180deg,
+      rgba(18, 12, 22, 0.30) 0%,
+      rgba(12, 8, 16, 0.36) 100%
+    ) !important;
+  backdrop-filter: blur(12px) saturate(170%);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
   box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.8),
-    0 0 20px rgba(212, 168, 83, 0.15),
-    0 0 40px rgba(220, 20, 60, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    inset 0 -1px 0 rgba(212, 168, 83, 0.2) !important;
+    0 8px 28px rgba(0, 0, 0, 0.45),
+    -3px -3px 16px rgba(220, 20, 60, 0.18),
+    3px 3px 18px rgba(212, 168, 83, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1px 0 rgba(212, 168, 83, 0.22) !important;
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .glass-pill-solid:hover {
-  border-color: rgba(212, 168, 83, 0.6) !important;
+  border-color: rgba(255, 255, 255, 0.30) !important;
   box-shadow:
-    0 10px 36px rgba(0, 0, 0, 0.85),
-    0 0 25px rgba(212, 168, 83, 0.25),
-    0 0 50px rgba(220, 20, 60, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+    0 10px 32px rgba(0, 0, 0, 0.55),
+    -4px -4px 22px rgba(220, 20, 60, 0.28),
+    4px 4px 24px rgba(212, 168, 83, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
 }
 
 /* ===== LUXURY PAYMENT GLASS BUTTON & CARD (Wine Red + Gold + Blink & Shine) ===== */
@@ -588,57 +657,60 @@ section:not(#home) {
   display: none;
 }
 
-/* ===== CONTAINER ===== */
-.container-responsive {
-  width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding-left: clamp(0.75rem, 4vw, 3rem);
-  padding-right: clamp(0.75rem, 4vw, 3rem);
+/* Keep continuously moving marquee cards ultra-light for fluid 60/120fps scrolling */
+.tech-marquee-chip {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-/* ===== GLOBAL SECTION SPACING SYSTEM ===== */
-/* Standardizes all sections so spacing is consistent site-wide */
-
-/* Section vertical padding — minimal spacing requested */
-section {
-  padding-top: clamp(2rem, 5vw, 4rem);
-  padding-bottom: clamp(2rem, 5vw, 4rem);
+.animate-marquee .glass-card {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
-/* Section header block — centered, with minimal bottom gap */
-.section-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.75rem;
-  /* perfectly uniform, minimal gap between elements */
-  margin-bottom: clamp(1.5rem, 3vw, 2rem);
-  max-width: 48rem;
-  margin-left: auto;
-  margin-right: auto;
-}
+/* ===== CONTAINER & GLOBAL SECTION SPACING SYSTEM ===== */
+/* Placed in @layer components so Tailwind utilities (mb-8, py-10, etc.) always win cleanly */
+@layer components {
+  .container-responsive {
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding-left: clamp(0.75rem, 4vw, 3rem);
+    padding-right: clamp(0.75rem, 4vw, 3rem);
+  }
 
-/* Pill badge label above section headings */
-.section-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.25rem 0.8rem;
-  border-radius: 9999px;
-  font-size: clamp(0.65rem, 1vw, 0.75rem);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
+  /* Section header block — centered, clean uniform spacing */
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+    max-width: 48rem;
+    margin-inline: auto;
+  }
 
-/* Section description sub-text */
-.section-sub {
-  font-size: clamp(0.85rem, 1.4vw, 1rem);
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.4);
-  max-width: 38rem;
+  /* Pill badge label above section headings */
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 9999px;
+    font-size: clamp(0.65rem, 1vw, 0.75rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* Section description sub-text */
+  .section-sub {
+    font-size: clamp(0.85rem, 1.4vw, 1rem);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.58);
+    max-width: 38rem;
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -655,26 +727,10 @@ section {
   outline-offset: 2px;
 }
 
-/* ===== PREMIUM DYNAMIC SMOOTH OVERRIDES ===== */
-/* GPU-accelerate only cards and interactive elements — NOT all elements */
-.glass-card {
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  transform: translateZ(0);
-  will-change: transform;
-}
-
-/* Smooth scroll — native 120Hz support */
-html {
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: none;
-}
-
 /* ===== CUSTOM SMOOTH CRIMSON/GOLD SCROLLBARS ===== */
 ::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
@@ -723,14 +779,6 @@ html {
   overscroll-behavior: contain;
 }
 
-/* Hardware-accelerated scroll containers */
-.overflow-y-auto,
-.overflow-x-auto {
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
-  backface-visibility: hidden;
-}
-
 /* ===== PREMIUM RED/GOLD GLASSY FOOTER ===== */
 footer {
   background: linear-gradient(135deg,
@@ -767,9 +815,29 @@ footer {
 
 /* Touch screen glow activation for glass-cards */
 .glass-card-active {
-  background: linear-gradient(135deg, rgba(220, 20, 60, 0.15) 0%, rgba(150, 10, 30, 0.25) 40%, rgba(180, 140, 50, 0.25) 60%, rgba(212, 168, 83, 0.15) 100%) !important;
-  border-color: rgba(220, 20, 60, 0.45) !important;
-  box-shadow: 0 16px 48px rgba(220, 20, 60, 0.2), 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 50px rgba(220, 20, 60, 0.12), inset 0 1px 0 rgba(212, 168, 83, 0.25) !important;
+  background:
+    linear-gradient(135deg,
+      rgba(220, 20, 60, 0.28) 0%,
+      rgba(220, 20, 60, 0.20) 25%,
+      rgba(200, 80, 65, 0.14) 40%,
+      rgba(216, 130, 70, 0.12) 50%,
+      rgba(212, 168, 83, 0.14) 60%,
+      rgba(212, 168, 83, 0.20) 75%,
+      rgba(212, 168, 83, 0.28) 100%
+    ),
+    radial-gradient(ellipse 65% 55% at 15% 15%, rgba(220, 20, 60, 0.20) 0%, transparent 70%),
+    radial-gradient(ellipse 65% 55% at 85% 85%, rgba(212, 168, 83, 0.20) 0%, transparent 70%),
+    linear-gradient(180deg,
+      rgba(20, 12, 24, 0.28) 0%,
+      rgba(14, 10, 18, 0.34) 100%
+    ) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  box-shadow:
+    0 16px 48px -4px rgba(0, 0, 0, 0.60),
+    -6px -6px 28px rgba(220, 20, 60, 0.26),
+    6px 6px 32px rgba(212, 168, 83, 0.26),
+    inset 0 1px 2px rgba(255, 255, 255, 0.38),
+    inset 0 -1px 2px rgba(212, 168, 83, 0.28) !important;
   transform: scale(1.02) !important;
 }
 

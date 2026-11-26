@@ -99,10 +99,10 @@ export default function ProjectsShowcase() {
       <div className="container-responsive relative z-10">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.15 }}
-          transition={{ duration: 0.7 , ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="section-header"
         >
           <span className="section-badge glass-pill-solid text-gold">
@@ -111,7 +111,7 @@ export default function ProjectsShowcase() {
           <h2 className="text-section text-white">
             Ready-made. Custom-built.
             <br />
-            <span className="text-white/30">Choose what fits.</span>
+            <span className="text-white/55">Choose what fits.</span>
           </h2>
           <p className="section-sub">
             Explore our vast library of ready-to-deploy projects across domains, or request a custom build.
@@ -122,8 +122,8 @@ export default function ProjectsShowcase() {
         <div className="relative mb-4 sm:mb-6">
           {!hasScrolled && (
             <div
-              className="absolute right-0 top-0 bottom-0 w-28 pointer-events-none z-10 sm:hidden flex justify-end items-center pr-2"
-              style={{ background: 'linear-gradient(to left, #0a0a0a 35%, rgba(10,10,10,0.7) 70%, transparent)' }}
+              className="absolute right-0 top-0 bottom-0 w-24 pointer-events-none z-10 sm:hidden flex justify-end items-center pr-2 rounded-r-full"
+              style={{ background: 'linear-gradient(to left, #0a080c 35%, rgba(10,8,12,0.7) 70%, transparent)' }}
             >
               <div className="flex items-center gap-0.5 animate-pulse">
                 <ArrowRight className="w-4 h-4 text-gold drop-shadow-[0_0_6px_rgba(212,168,83,0.8)]" />
@@ -133,7 +133,7 @@ export default function ProjectsShowcase() {
           )}
           <div 
             ref={scrollRef}
-            className="-mx-2 px-2 overflow-x-auto no-scrollbar relative"
+            className="overflow-x-auto no-scrollbar relative"
             onScroll={() => { if (!hasScrolled) setHasScrolled(true); }}
           >
             <div className="flex gap-1.5 sm:gap-2 justify-start sm:justify-center w-max mx-auto p-1.5 glass-pill-solid rounded-full border border-gold/20 shadow-lg">
@@ -146,13 +146,13 @@ export default function ProjectsShowcase() {
                   className={`px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold rounded-full whitespace-nowrap transition-all duration-300 active:scale-95 flex items-center gap-1 ${
                     activeDomain === cat.id
                       ? 'bg-gradient-to-r from-crimson to-crimson-dark text-white shadow-lg shadow-crimson/30'
-                      : 'text-white/50 hover:text-white active:text-crimson hover:bg-white/5'
+                      : 'text-white/60 hover:text-white active:text-crimson hover:bg-white/5'
                   }`}
                 >
                   {cat.name}
                   {count > 0 && (
                     <span className={`text-[8px] sm:text-[9px] font-black px-1 py-0.5 rounded-full leading-none ${
-                      activeDomain === cat.id ? 'bg-white/20 text-white' : 'bg-white/10 text-white/30'
+                      activeDomain === cat.id ? 'bg-white/20 text-white' : 'bg-white/10 text-white/50'
                     }`}>{count > 9 ? `${count}` : count}</span>
                   )}
                 </button>
@@ -169,7 +169,7 @@ export default function ProjectsShowcase() {
         </div>
 
         {/* Type Toggle (Mini/Major) */}
-        <div className="flex justify-center mb-8 sm:mb-10">
+        <div className="flex justify-center mb-6 sm:mb-8">
           <div className="flex p-1 bg-white/5 rounded-xl border border-white/10">
             {(['major', 'mini'] as const).map((type) => (
               <button
@@ -178,7 +178,7 @@ export default function ProjectsShowcase() {
                 className={`px-6 py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-all ${
                   activeType === type
                     ? 'bg-white text-black shadow-xl'
-                    : 'text-white/30 hover:text-white/60'
+                    : 'text-white/50 hover:text-white/80'
                 }`}
               >
                 {type}
@@ -188,7 +188,7 @@ export default function ProjectsShowcase() {
         </div>
 
         {/* Count */}
-        <p className="text-center text-[10px] sm:text-xs text-white/20 mb-6">
+        <p className="text-center text-[10px] sm:text-xs text-white/45 mb-6">
           Showing featured <span className="text-gold uppercase font-bold">{activeType}</span> projects 
           {activeDomain !== 'all' && <span> in <span className="text-crimson">{categories.find(c => c.id === activeDomain)?.name}</span></span>}
         </p>
@@ -213,12 +213,11 @@ export default function ProjectsShowcase() {
               {displayed.map((project, i) => (
                 <motion.div
                   key={project.id}
-                  layout
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.85, delay: i * 0.04 , ease: "easeOut" }}
-                  className="glass-card rounded-2xl sm:rounded-3xl overflow-hidden group"
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.35, delay: Math.min(i * 0.03, 0.18), ease: [0.22, 1, 0.36, 1] }}
+                  className="glass-card rounded-2xl sm:rounded-3xl overflow-hidden group flex flex-col h-full"
                 >
                   {/* Badges */}
                   <div className="flex flex-wrap gap-1.5 p-4 sm:p-5 pb-0">
@@ -250,7 +249,7 @@ export default function ProjectsShowcase() {
                     })()}
                   </div>
 
-                  <div className="p-4 sm:p-5">
+                  <div className="p-4 sm:p-5 flex flex-col flex-1">
                     <p className="text-[10px] sm:text-xs text-gold/70 font-semibold uppercase tracking-wider mb-1">
                       {project.category} · {project.year_type}
                     </p>
@@ -271,7 +270,7 @@ export default function ProjectsShowcase() {
                     </div>
 
                     {/* Pricing */}
-                    <div className="border-t border-white/5 pt-4 space-y-1.5">
+                    <div className="border-t border-white/10 pt-4 space-y-1.5 mt-auto">
                       <div className="flex justify-between text-[10px] sm:text-xs text-red-500">
                         <span>Project Value:</span>
                         <span className="line-through decoration-red-500">₹{project.original_price.toLocaleString()}</span>
@@ -318,11 +317,10 @@ export default function ProjectsShowcase() {
               {/* +X More Projects Card */}
               {remainingCount > 0 && (
                 <motion.div
-                  layout
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.85, delay: displayed.length * 0.04 , ease: "easeOut" }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.35, delay: Math.min(displayed.length * 0.03, 0.18), ease: [0.22, 1, 0.36, 1] }}
                   className="glass-card rounded-2xl sm:rounded-3xl overflow-hidden group flex flex-col justify-center items-center text-center p-8 border border-gold/20 hover:border-gold/50 cursor-pointer"
                   onClick={() => window.scrollTo(0, 0)}
                 >
@@ -354,16 +352,17 @@ export default function ProjectsShowcase() {
 
         {/* Custom Project CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mt-12 sm:mt-16"
         >
           <div className="glass-card rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-center max-w-2xl mx-auto">
             <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-white mb-3">
               Need a <span className="text-gradient">Custom Project</span>?
             </h3>
-            <p className="text-xs sm:text-sm text-white/35 mb-5">
+            <p className="text-xs sm:text-sm text-white/65 mb-5">
               Don't see what you're looking for? We build custom projects starting at ₹4,500
             </p>
             <button onClick={scrollToContact}

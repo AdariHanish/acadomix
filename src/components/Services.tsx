@@ -77,7 +77,7 @@ export default function Services() {
   return (
     <section id="services" className="relative section-glow overflow-hidden vintage-pinstripe">
       <div className="container-responsive relative z-10">
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.15 }} transition={{ duration: 0.7 , ease: "easeOut" }}
+        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.05 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="section-header">
           {offerActive ? (
             <motion.span 
@@ -102,11 +102,12 @@ export default function Services() {
           onTouchMove={handleTouchMove}
         >
           {services.map((s, i) => (
-            <motion.div key={i} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.1 }} transition={{ duration: 0.8, delay: i * 0.06 , ease: "easeOut" }}
+            <motion.div key={i} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.05 }} transition={{ duration: 0.45, delay: Math.min(i * 0.04, 0.2), ease: [0.22, 1, 0.36, 1] }}
               onClick={() => handleServiceClick(s.title)}
               onTouchStart={() => setActiveTouchIndex(i)}
+              onMouseLeave={() => setActiveTouchIndex(null)}
               data-index={i}
-              className={`glass-card rounded-2xl p-4 sm:p-5 relative overflow-hidden group active:bg-white/5 cursor-pointer hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 ${
+              className={`glass-card rounded-2xl p-4 sm:p-5 relative overflow-hidden group active:bg-white/5 cursor-pointer hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex flex-col h-full ${
                 activeTouchIndex === i ? 'glass-card-active' : ''
               } ${s.popular ? 'ring-1 ring-gold/40' : ''} ${s.highlight ? 'ring-1 ring-crimson/40' : ''} ${offerActive && s.originalPrice ? 'border-crimson/30 shadow-[0_0_30px_rgba(220,20,60,0.1)]' : ''}`}>
               
@@ -138,7 +139,7 @@ export default function Services() {
               </div>
               <p className="text-[11px] sm:text-xs text-white/65 leading-relaxed mb-3 sm:mb-4 relative z-10">{s.desc}</p>
 
-              <ul className="space-y-1.5 mb-4 relative z-10">
+              <ul className="space-y-1.5 mb-4 relative z-10 flex-1">
                 {s.features.map((f, j) => (
                   <li key={j} className="flex items-center gap-2 text-[10px] sm:text-xs text-white/70">
                     <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${s.accent === 'gold' ? 'bg-gold/60' : 'bg-crimson/60'}`} />
@@ -150,7 +151,7 @@ export default function Services() {
               <a href={`https://wa.me/${settings?.contact_whatsapp_number || '918897492636'}?text=${encodeURIComponent(`Hi! I'm interested in ${s.title} (${s.currentPrice}). Can you help?`)}`}
                 target="_blank" rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className={`flex items-center gap-1 text-[10px] sm:text-xs font-semibold transition-colors group/link active:scale-95 relative z-10 ${
+                className={`mt-auto pt-1 flex items-center gap-1 text-[10px] sm:text-xs font-semibold transition-colors group/link active:scale-95 relative z-10 ${
                   s.accent === 'gold' ? 'text-gold hover:text-gold-light' : 'text-crimson hover:text-crimson-light'
                 }`}>
                 Enquire Now <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 group-hover/link:translate-x-0.5 transition-transform" />

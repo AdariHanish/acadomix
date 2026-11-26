@@ -56,7 +56,7 @@ export default function ProjectsPage() {
   const displayed = getFilteredProjects();
 
   return (
-    <div className="vintage-classic-canvas min-h-screen text-white relative overflow-hidden">
+    <div className="vintage-classic-canvas min-h-screen text-white relative overflow-x-clip">
       {/* Subtle vintage grain texture */}
       <div className="absolute inset-0 vintage-grain pointer-events-none opacity-40" />
 
@@ -67,25 +67,25 @@ export default function ProjectsPage() {
 
       <Navbar />
       
-      <main className="pt-24 sm:pt-32 pb-20 relative z-10">
+      <main className="pt-24 sm:pt-28 pb-16 sm:pb-20 relative z-10">
         <div className="container-responsive">
           {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
             <div>
-              <Link to="/" className="inline-flex items-center gap-2 text-white/30 hover:text-gold text-xs sm:text-sm mb-4 transition-colors">
+              <Link to="/" className="inline-flex items-center gap-2 text-white/55 hover:text-gold text-xs sm:text-sm mb-4 transition-colors">
                 <ArrowLeft className="w-4 h-4" /> Back to Home
               </Link>
               <h1 className="text-3xl sm:text-5xl font-bold text-white mb-2">
                 Project <span className="text-gradient">Catalog</span>
               </h1>
-              <p className="text-sm sm:text-base text-white/30 max-w-xl">
+              <p className="text-sm sm:text-base text-white/55 max-w-xl">
                 Browse our complete collection of <span className="text-gold font-bold">{allProjects.length}</span> premium projects across all domains.
               </p>
             </div>
           </div>
 
           {/* Category Filters */}
-          <div className="flex flex-wrap gap-2 mb-4 p-2 glass rounded-2xl sm:rounded-full">
+          <div className="flex sm:flex-wrap gap-2 mb-4 p-2 glass rounded-2xl sm:rounded-full overflow-x-auto no-scrollbar">
             {categories.map((cat) => {
               const count = cat.id === 'all' ? allProjects.length : allProjects.filter(p => p.category === cat.id).length;
               return (
@@ -138,7 +138,7 @@ export default function ProjectsPage() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.9 }}
-                    transition={{ duration: 0.8, delay: i * 0.05 , ease: "easeOut" }}
+                    transition={{ duration: 0.45, delay: Math.min(i * 0.03, 0.24), ease: "easeOut" }}
                     className="glass-card rounded-3xl overflow-hidden flex flex-col h-full border border-white/5 hover:border-gold/30 transition-colors group"
                   >
                     <div className="flex flex-wrap gap-1.5 p-5 pb-0">

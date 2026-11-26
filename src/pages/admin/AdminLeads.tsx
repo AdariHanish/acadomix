@@ -50,17 +50,17 @@ export default function AdminLeads() {
                     {statusIcon(l.status)} {l.status === 'in_progress' ? 'In Progress' : l.status}
                   </span>
                 </div>
-                <div className="flex flex-wrap gap-3 text-[12px] text-white/25 mb-2">
+                <div className="flex flex-wrap gap-3 text-[12px] text-white/55 mb-2">
                   <span className="flex items-center gap-1"><GraduationCap className="w-3 h-3" /> {l.college} · {l.branch}</span>
                   <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {new Date(l.created_at).toLocaleDateString()}</span>
                 </div>
-                <a href={`tel:${l.phone}`} className="text-[12px] text-crimson/70 hover:text-crimson flex items-center gap-1 mb-2"><Phone className="w-3 h-3" /> {l.phone}</a>
+                <a href={`tel:${l.phone}`} className="text-[12px] text-crimson/85 hover:text-crimson flex items-center gap-1 mb-2"><Phone className="w-3 h-3" /> {l.phone}</a>
                 <div className="flex flex-wrap gap-1.5 text-[10px] mb-2">
-                  <span className="px-2 py-0.5 rounded bg-white/[0.03] text-white/25">📁 {l.project_domain}</span>
-                  <span className="px-2 py-0.5 rounded bg-white/[0.03] text-white/25">💰 {l.budget}</span>
-                  <span className="px-2 py-0.5 rounded bg-white/[0.03] text-white/25">⏰ {l.deadline}</span>
+                  <span className="px-2 py-0.5 rounded bg-white/[0.04] text-white/60">📁 {l.project_domain}</span>
+                  <span className="px-2 py-0.5 rounded bg-white/[0.04] text-white/60">💰 {l.budget}</span>
+                  <span className="px-2 py-0.5 rounded bg-white/[0.04] text-white/60">⏰ {l.deadline}</span>
                 </div>
-                {l.message && <p className="text-[12px] text-white/25 italic">"{l.message}"</p>}
+                {l.message && <p className="text-[12px] text-white/65 italic">"{l.message}"</p>}
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <select value={l.status} onChange={e => updateStatus(l.id, e.target.value as Lead['status'])}
